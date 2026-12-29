@@ -1,0 +1,548 @@
+{
+  "checked": "2026-12-29",
+  "citations": [
+    {
+      "key": "kgps",
+      "title": "Minimal Macro-Based Rewritings of Formal Languages: Theory and Applications in Ontology Engineering (and Beyond)",
+      "url": "https://ojs.aaai.org/index.php/AAAI/article/download/28928/29765",
+      "doi": "10.1609/aaai.v38i9.28928",
+      "locator": "Kindermann, George, Parsia and Sattler (2024), AAAI, pp. 10581–10588, Definitions 1–3, 5, 8–13, Problem 3 (p. 10584), Theorem 3 (p. 10586), Conclusions and Outlook (p. 10587)",
+      "use": "Ordered, unordered and partially ordered positions, nullary nested macros, size measure, unconstrained choice, no-unary theorem and explicit open question.",
+      "metadata_source": "https://api.crossref.org/works/10.1609/aaai.v38i9.28928",
+      "paper_key": "kgps",
+      "paper_url": "https://doi.org/10.1609/aaai.v38i9.28928",
+      "paper_pages": "10581–10588"
+    },
+    {
+      "key": "kgps-extended",
+      "title": "Minimal Macro-Based Rewritings of Formal Languages: Theory and Applications in Ontology Engineering (and beyond)",
+      "url": "https://arxiv.org/pdf/2312.10857",
+      "locator": "Extended preprint, Theorem 5.3, Outlook and Appendix A after Lemma A.3 (p. 8), Definitions 3.1, 3.5, 3.6 (p. 3) and 5.1, Outlook p. 7",
+      "use": "Definition 3.6 gives the binding price. Provenance of the unary illustration and comparison to its two outer definitions. This is another version of the AAAI paper.",
+      "paper_key": "ext",
+      "paper_url": "https://arxiv.org/abs/2312.10857"
+    },
+    {
+      "key": "xml",
+      "title": "XML Compression via DAGs",
+      "url": "https://arxiv.org/pdf/1309.5927",
+      "locator": "Bousquet-Mélou, Lohrey, Maneth and Noeth (2013 preprint), abstract and section 1, p. 2",
+      "use": "Distinct subtrees, edge measure and exponential gaps."
+    },
+    {
+      "key": "gram",
+      "title": "Incremental Updates on Compressed XML",
+      "url": "https://www.pure.ed.ac.uk/ws/portalfiles/portal/23796084/ICDE16_research_473.pdf",
+      "doi": "10.1109/ICDE.2016.7498310",
+      "locator": "Böttcher, Hartel, Jacobs and Maneth (2016), ICDE, section IV.D, Pruning",
+      "use": "Parameterized tree-grammar save values, single-use rule elimination and reverse-order greedy pruning. Use an adapted order comparison, with the prices held fixed.",
+      "metadata_source": "https://api.crossref.org/works/10.1109/ICDE.2016.7498310",
+      "paper_key": "gram",
+      "paper_url": "https://doi.org/10.1109/ICDE.2016.7498310",
+      "paper_pages": "1026–1037"
+    },
+    {
+      "key": "inline",
+      "title": "A New Approach to Optimal Function Inlining for Code Size Minimization via E-graphs",
+      "url": "https://cs.au.dk/~pavlogiannis/publications/papers/oopsla26.pdf",
+      "doi": "10.1145/3839499",
+      "locator": "Goharshady, Lam, Pavlogiannis and Zaher (2026), OOPSLA, section 7, Theorem 7.1 and Figure 8, pp. 367:19–21",
+      "use": "Function inlining hardness using program transformations including conditional logic and padding.",
+      "metadata_source": "https://api.crossref.org/works/10.1145/3839499",
+      "paper_key": "inline",
+      "paper_url": "https://doi.org/10.1145/3839499"
+    },
+    {
+      "key": "cubic",
+      "title": "Some APX-completeness results for cubic graphs",
+      "url": "https://par.cse.nsysu.edu.tw/resource/paper/2016/160607/Some%20APX-completeness%20results%20for%20cubic%20graphs.pdf",
+      "doi": "10.1016/S0304-3975(98)00158-3",
+      "locator": "Alimonti and Kann (2000), Theoretical Computer Science 237, Theorem 3.2, p. 127, also section 2, p. 125 on AP and L reductions",
+      "use": "Source hardness at maximum degree three.",
+      "metadata_source": "https://api.crossref.org/works/10.1016/S0304-3975(98)00158-3",
+      "paper_key": "cubic",
+      "paper_url": "https://doi.org/10.1016/S0304-3975(98)00158-3",
+      "paper_pages": "123–134"
+    },
+    {
+      "key": "ucd",
+      "title": "Unicode Standard Annex #44, Unicode Character Database, revision 36",
+      "url": "https://www.unicode.org/reports/tr44/tr44-36.html",
+      "locator": "Unicode 17.0.0, UnicodeData.txt field 5 and Character Decomposition Mappings subsection",
+      "use": "Mapping rows and tags, including the distinction between explicit rows and algorithmic data.",
+      "paper_key": "unicode",
+      "paper_url": "https://www.unicode.org/reports/tr44/tr44-36.html"
+    },
+    {
+      "key": "corpus",
+      "title": "UnicodeData.txt, Unicode 17.0.0",
+      "url": "https://www.unicode.org/Public/17.0.0/ucd/UnicodeData.txt",
+      "locator": "All rows with field 5 nonempty, zero-based fields 0 and 5",
+      "use": "Public data for three finite languages, retaining the license notice.",
+      "paper_key": "unicode",
+      "paper_url": "https://www.unicode.org/Public/17.0.0/ucd/UnicodeData.txt"
+    },
+    {
+      "key": "license",
+      "title": "Unicode License V3",
+      "url": "https://www.unicode.org/license.txt",
+      "locator": "Copyright and Permission Notice, clauses (a) and (b)",
+      "use": "Permission for copying and modification conditional on retaining notice."
+    },
+    {
+      "key": "storer",
+      "title": "Data Compression via Textual Substitution",
+      "url": "https://doi.org/10.1145/322344.322346",
+      "locator": "JACM p. 935, Theorem 2, cases (a)–(e), Storer and Szymanski (1982)",
+      "use": "External pointer length and factor boundaries",
+      "doi": "10.1145/322344.322346",
+      "metadata_source": "https://api.crossref.org/works/10.1145/322344.322346",
+      "paper_key": "storer",
+      "paper_url": "https://doi.org/10.1145/322344.322346",
+      "paper_pages": "928–951"
+    },
+    {
+      "key": "small",
+      "title": "The Smallest Grammar Problem",
+      "url": "https://web.cs.ucla.edu/~sahai/work/web/2005%20Publications/TransOnInfoTheory2005.pdf",
+      "locator": "Theorem 1, PDF p. 4, Charikar et al. (2005)",
+      "use": "Inapproximability for string grammars measured by total right side length",
+      "doi": "10.1109/TIT.2005.850116",
+      "metadata_source": "https://api.crossref.org/works/10.1109/TIT.2005.850116",
+      "paper_key": "small",
+      "paper_url": "https://doi.org/10.1109/TIT.2005.850116",
+      "paper_pages": "2554–2576"
+    },
+    {
+      "key": "scheifler",
+      "title": "An Analysis of Inline Substitution for a Structured Programming Language",
+      "url": "https://csg.csail.mit.edu/pubs/memos/Memo-139/Memo-139-1.pdf",
+      "locator": "Substitution Problem, PDF pp. 3–4, Scheifler (1977)",
+      "use": "Time objective under program and procedure size limits"
+    },
+    {
+      "key": "boy",
+      "title": "An optimality result for clause form translation",
+      "url": "https://www.sciencedirect.com/science/article/pii/074771719290009S",
+      "locator": "Boy de la Tour (1992), publisher abstract only",
+      "use": "Renaming to minimize clause count in equivalence-free conjectures",
+      "doi": "10.1016/0747-7171(92)90009-S"
+    },
+    {
+      "key": "jackson",
+      "title": "Clause Form Conversions for Boolean Circuits",
+      "url": "https://homepages.inf.ed.ac.uk/pbj/papers/sat04-bc-conv.pdf",
+      "locator": "Jackson and Sheridan, Theorem 1 and section 5",
+      "use": "Comparison to Boy de la Tour on linear trees and extension to shared subexpressions"
+    },
+    {
+      "key": "functional",
+      "title": "OWL 2 Web Ontology Language Structural Specification and Functional-Style Syntax (Second Edition)",
+      "url": "https://www.w3.org/TR/owl2-syntax/",
+      "locator": "Sections 2.1, 5.8, 8.1.1–3 and 9.1.1–2",
+      "use": "Structure of binary union and intersection, declarations and abbreviations in an explicit writing task",
+      "paper_key": "owl",
+      "paper_url": "https://www.w3.org/TR/owl2-syntax/"
+    },
+    {
+      "key": "manchester",
+      "title": "OWL 2 Web Ontology Language Manchester Syntax (Second Edition)",
+      "url": "https://www.w3.org/TR/owl2-manchester-syntax/",
+      "locator": "Section 2.5 Frames and Miscellaneous, classFrame",
+      "use": "Counting keywords for a fresh class frame"
+    },
+    {
+      "key": "abduction",
+      "title": "An Abduction-Based Method for Explaining Non-Entailments of Semantic Matching",
+      "url": "https://journals.sagepub.com/doi/pdf/10.1177/22104968251386880",
+      "locator": "Section 7, discussion of Kindermann et al. (2024)",
+      "use": "Citing-work screen for the AAAI article"
+    },
+    {
+      "key": "generic",
+      "title": "Extending Description Logics with Generic Concepts – the Case of Terminologies",
+      "url": "https://ojs.aaai.org/index.php/AAAI/article/download/38988/42950",
+      "locator": "Abstract, introduction, bibliography",
+      "use": "Citing-work screen for the AAAI article"
+    },
+    {
+      "key": "workshop",
+      "title": "Extending Description Logics with Generic Concepts – the Case of Terminologies",
+      "url": "https://ceur-ws.org/Vol-4091/paper23.pdf",
+      "locator": "Workshop account, abstract and reference 11",
+      "use": "Bibliographic search for parallel accounts"
+    },
+    {
+      "key": "metadata",
+      "title": "Minimal Macro-Based Rewritings of Formal Languages: Theory and Applications in Ontology Engineering (and Beyond)",
+      "url": "https://api.openalex.org/works/W6929118634",
+      "locator": "Record title and creators, metadata only",
+      "use": "Resolve the extra citing-record count",
+      "doi": "10.48448/nj1e-4406"
+    },
+    {
+      "key": "remat",
+      "title": "Checkmate: Breaking the Memory Wall with Optimal Tensor Rematerialization",
+      "url": "https://arxiv.org/pdf/1910.02653",
+      "locator": "Section 2, pp. 2–3",
+      "use": "Scheduling under a memory budget"
+    },
+    {
+      "key": "stitch",
+      "title": "Top-Down Synthesis for Library Learning",
+      "url": "https://mlb2251.github.io/stitch.pdf",
+      "locator": "Section 4.1, equation 8, and end of section 3",
+      "use": "Costs of new abstractions and iteratively learning a library"
+    },
+    {
+      "key": "bruno",
+      "title": "Code Generation for a One-Register Machine",
+      "url": "https://experts.arizona.edu/en/publications/code-generation-for-a-one-register-machine/",
+      "doi": "10.1145/321958.321971",
+      "locator": "Bruno and Sethi (1976), JACM 23, pp. 502–510, abstract",
+      "use": "Instruction count hardness on an accumulator machine"
+    },
+    {
+      "key": "aho",
+      "title": "Code Generation for Expressions with Common Subexpressions",
+      "url": "https://static.aminer.org/pdf/20170130/pdfs/popl/cm8lg4shjvtyxcpo03az9ntuqbyxkkmd.pdf",
+      "locator": "Aho, Johnson and Ullman (1976), extended abstract, section 2.2, PDF pp. 2–3 (proceedings pp. 19–31)",
+      "use": "Two-address machine and instructions charged to evaluation",
+      "metadata_source": "https://sigmod.org/publications/dblp/db/conf/popl/popl76.html",
+      "paper_key": "aho",
+      "paper_pages": "19–31"
+    },
+    {
+      "key": "dst",
+      "title": "Variations on the Common Subexpression Problem",
+      "url": "https://experts.arizona.edu/en/publications/variations-on-the-common-subexpression-problem/",
+      "doi": "10.1145/322217.322228",
+      "locator": "Downey, Sethi and Tarjan (1980), JACM, abstract",
+      "use": "Computing congruence closures"
+    },
+    {
+      "key": "asp",
+      "title": "Understanding and Exploiting Optimal Function Inlining",
+      "url": "https://thetheodor.github.io/papers/asplos22-599.pdf",
+      "doi": "10.1145/3503222.3507744",
+      "locator": "Theodoridis, Grosser and Su (2022), ASPLOS, abstract, section 3.1 and Figure 2 (proceedings pp. 977–989)",
+      "use": "Call-site choices, cloning and compiled size as the objective",
+      "metadata_source": "https://api.crossref.org/works/10.1145/3503222.3507744",
+      "paper_key": "asp",
+      "paper_url": "https://doi.org/10.1145/3503222.3507744",
+      "paper_pages": "977–989"
+    },
+    {
+      "key": "xml-journal",
+      "title": "XML Compression via Directed Acyclic Graphs",
+      "url": "https://www.pure.ed.ac.uk/ws/files/24354024/tocs_1.pdf",
+      "doi": "10.1007/s00224-014-9544-x",
+      "locator": "Bousquet-Mélou, Lohrey, Maneth and Noeth (2015), Theory of Computing Systems 57, 1322–1371, section 1 and Figure 1",
+      "use": "Published version of the preprint cited in the independent manuscript, including the edge count measure",
+      "metadata_source": "https://api.crossref.org/works/10.1007/s00224-014-9544-x",
+      "paper_key": "xml",
+      "paper_url": "https://doi.org/10.1007/s00224-014-9544-x",
+      "paper_pages": "1322–1371"
+    },
+    {
+      "key": "li",
+      "title": "On the Optimal Placement of Web Proxies in the Internet",
+      "url": "https://www.cse.ust.hk/~golin/pubs/Proxies_Infocom.pdf",
+      "locator": "Li, Golin, Italiano, Deng and Sohraby (1999), IEEE INFOCOM, equations (2) and (3), p. 1285 and Theorems 1 and 2, p. 1286",
+      "use": "Structural analogy to tree dynamic programming with prescribed facility count",
+      "metadata_source": "https://www.sigmod.org/publications/dblp/db/conf/infocom/infocom1999-3.html",
+      "paper_key": "li",
+      "paper_pages": "1282–1290"
+    },
+    {
+      "key": "cks",
+      "title": "Optimal allocation of electronic content",
+      "url": "https://webee.technion.ac.il/Sites/People/cidon/PUBS/cidon_opt-alocation_02.pdf",
+      "locator": "Cidon, Kutten and Soffer (2002), Computer Networks 40, pp. 205–218, §§2.1–2.3, 3.1, pp. 208–211",
+      "use": "Single-object traffic, zero upstream demand at a stored copy, storage and transport costs, nearest-copy state.",
+      "doi": "10.1016/S1389-1286(02)00251-7",
+      "metadata_source": "https://api.crossref.org/works/10.1016/S1389-1286(02)00251-7",
+      "paper_key": "cks",
+      "paper_url": "https://doi.org/10.1016/S1389-1286(02)00251-7",
+      "paper_pages": "205–218"
+    },
+    {
+      "key": "sf",
+      "title": "Undiscretized dynamic programming: faster algorithms for facility location and related problems on trees",
+      "url": "https://citeseerx.ist.psu.edu/document?doi=10e86319c911c99ca270d52e07939075a8adb008&repid=rep1&type=pdf",
+      "locator": "Shah and Farach-Colton (2002), SODA 108–115. Author version introduction, citation [2], two functions in §2, Theorem 1 and §4.1",
+      "use": "Tree location via piecewise linear functions and fast merging. Introduction points to earlier directed-tree treatment.",
+      "metadata_source": "https://www.researchwithrutgers.org/en/publications/undiscretized-dynamic-programming-faster-algorithms-for-facility-/",
+      "paper_key": "sf",
+      "paper_url": "https://www.researchwithrutgers.org/en/publications/undiscretized-dynamic-programming-faster-algorithms-for-facility-/",
+      "paper_pages": "108–115"
+    },
+    {
+      "key": "cheney",
+      "title": "First-Order Term Compression: Techniques and Applications",
+      "url": "https://citeseerx.ist.psu.edu/document?doi=db23fa8ea9668760a940322e73933194d327dfb0&repid=rep1&type=pdf#page=14",
+      "locator": "James R. Cheney (1998), Carnegie Mellon master's thesis, Part 2, Definition 1.1.6, printed p. 12 and Remark 1.1.7",
+      "use": "Term and dictionary cost metrics in a pattern dictionary framework.",
+      "metadata_source": "https://homepages.inf.ed.ac.uk/jcheney/publications/index.html",
+      "paper_key": "cheney",
+      "paper_url": "https://homepages.inf.ed.ac.uk/jcheney/publications/index.html"
+    },
+    {
+      "key": "vigneron",
+      "title": "An algorithm for finding a k-median in a directed tree",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0020019000000260",
+      "locator": "Vigneron, Gao, Golin, Italiano and Li (2000), Information Processing Letters 74, pp. 81–88, abstract",
+      "use": "Background only, abstract. The article relies on Li et al. for the prescribed count.",
+      "doi": "10.1016/S0020-0190(00)00026-0"
+    },
+    {
+      "key": "tamir",
+      "title": "An O(pn²) algorithm for the p-median and related problems on tree graphs",
+      "url": "https://cris.tau.ac.il/en/publications/an-opnsup2sup-algorithm-for-the-p-median-and-related-problems-on-/",
+      "locator": "Tamir (1996), Operations Research Letters 19, pp. 59–64, abstract",
+      "use": "Tree median problem with a specified facility count.",
+      "doi": "10.1016/0167-6377(96)00021-1"
+    },
+    {
+      "key": "replica",
+      "title": "Replica Placement and Access Policies in Tree Networks",
+      "url": "https://doi.org/10.1109/TPDS.2008.25",
+      "locator": "Benoit, Rehn-Sonigo and Robert (2008), IEEE TPDS 19, pp. 1614–1627, abstract and introduction",
+      "use": "Closest policy with quality-of-service and capacity constraints.",
+      "doi": "10.1109/TPDS.2008.25"
+    },
+    {
+      "key": "vaz",
+      "title": "Approximation Algorithms",
+      "url": "https://www.ics.uci.edu/~vazirani/book.pdf#page=146",
+      "locator": "V. V. Vazirani, chapter 15, Algorithm 15.2 and Theorem 15.3",
+      "use": "Bounded frequency primal-dual set cover. Here the path system is implicit and private penalties apply to short paths.",
+      "paper_key": "vaz"
+    },
+    {
+      "key": "bk",
+      "title": "Combinatorial Optimization on Graphs of Bounded Treewidth",
+      "url": "https://www.cs.haifa.ac.il/~golumbic/courses/combin-course/week_6-7-treewidth/Bodlaender-Koster-2007.pdf",
+      "locator": "Bodlaender and Koster, The Computer Journal 51 (2008), 255–269, §3",
+      "use": "Tree decomposition dynamic programming. Extra copies and partial incoming counts are specific to this application.",
+      "doi": "10.1093/comjnl/bxm037",
+      "metadata_source": "https://api.crossref.org/works/10.1093/comjnl/bxm037",
+      "paper_key": "bk",
+      "paper_url": "https://doi.org/10.1093/comjnl/bxm037",
+      "paper_pages": "255–269"
+    },
+    {
+      "key": "mqo",
+      "title": "Efficient and Extensible Algorithms for Multi Query Optimization",
+      "url": "https://www.cse.iitb.ac.in/~sudarsha/Pubs-dir/mqo-sigmod00.pdf",
+      "locator": "Roy, Seshadri, Sudarshan and Bhobe (2000), SIGMOD, §3.2, Volcano-SH (proceedings pp. 249–260)",
+      "use": "Choosing materializations after selecting plans. Operator and reuse costs differ from fixed per-slot writing.",
+      "doi": "10.1145/342009.335419",
+      "metadata_source": "https://api.crossref.org/works/10.1145/342009.335419",
+      "paper_key": "mqo",
+      "paper_url": "https://doi.org/10.1145/342009.335419",
+      "paper_pages": "249–260"
+    },
+    {
+      "key": "mqobenefit",
+      "title": "Efficient and Provable Multi-Query Optimization",
+      "url": "https://www.cse.iitb.ac.in/~sudarsha/Pubs-dir/mqo-kathuria-pods2017.pdf",
+      "locator": "Kathuria and Sudarshan (2017), PODS, abstract and introduction, pp. 1–2 of author PDF (proceedings pp. 53–67)",
+      "use": "A benefit relative to a plan without sharing is distinct from a multiplicative guarantee on final cost.",
+      "doi": "10.1145/3034786.3034792",
+      "metadata_source": "https://api.crossref.org/works/10.1145/3034786.3034792",
+      "paper_key": "mqobenefit",
+      "paper_url": "https://doi.org/10.1145/3034786.3034792",
+      "paper_pages": "53–67"
+    },
+    {
+      "key": "lls",
+      "title": "Algorithms for Efficient Filtering in Content-Based Multicast",
+      "url": "https://www.academia.edu/128686820/Algorithms_ESA_2001",
+      "locator": "Langerman, Lodha and Shah, ESA 2001, LNCS 2161, 428–439, §2.3 and Lemmas 1–2, §§3.1–3.3 and Theorem 1 in §4",
+      "use": "Directed filter placement with a flow parameter, merging and truncation. Algorithm 1 is O(N log N). Theorem 1 gives O(N log H) for their height H.",
+      "paper_key": "lls",
+      "paper_pages": "428–439",
+      "doi": "10.1007/3-540-44676-1_36",
+      "metadata_source": "https://link.springer.com/chapter/10.1007/3-540-44676-1_36",
+      "venue_url": "https://doi.org/10.1007/3-540-44676-1_36"
+    },
+    {
+      "key": "paik",
+      "title": "Deleting Vertices to Bound Path Length",
+      "url": "https://www.cise.ufl.edu/~sahni/papers/delete.pdf",
+      "locator": "Paik, Reddy and Sahni, IEEE Transactions on Computers 43 (1994), 1091–1096. University PDF §2 p. 3, §3 Theorems 1–2 pp. 6–7, §4 Theorem 4 p. 13, §5 pp. 14–26 and §6 p. 26.",
+      "use": "Minimum-cardinality deletion under a bound on remaining path delay. Unit-edge hardness, linear tree algorithm and quadratic series-parallel algorithm. The short-path weights, parallel copies and constant term here differ.",
+      "doi": "10.1109/12.312117",
+      "metadata_source": "https://api.crossref.org/works/10.1109/12.312117",
+      "paper_key": "paik",
+      "paper_url": "https://doi.org/10.1109/12.312117",
+      "paper_pages": "1091–1096"
+    },
+    {
+      "key": "svensson",
+      "title": "Hardness of Vertex Deletion and Project Scheduling",
+      "url": "https://theoryofcomputing.org/articles/v009a024/",
+      "locator": "Svensson (2013), Theory of Computing 9, 759–781, Theorem 1.1 and §4.2, Theorem 4.5",
+      "use": "Unique Games hardness of vertex deletion. The short-path costs and positive fixed term distinguish our approximation objective.",
+      "doi": "10.4086/toc.2013.v009a024",
+      "metadata_source": "https://api.crossref.org/works/10.4086/toc.2013.v009a024",
+      "paper_key": "svensson",
+      "paper_url": "https://doi.org/10.4086/toc.2013.v009a024",
+      "paper_pages": "759–781"
+    },
+    {
+      "key": "hln",
+      "title": "Constructing Small Tree Grammars and Small Circuits for Formulas",
+      "doi": "10.4230/LIPIcs.FSTTCS.2014.457",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol029-fsttcs2014/LIPIcs.FSTTCS.2014.457/LIPIcs.FSTTCS.2014.457.pdf",
+      "locator": "Hucke, Lohrey and Noeth, FSTTCS 2014, pp. 457–458, abstract and §1",
+      "use": "Size guarantees in a richer class of grammars. Contrast with fixed-order pruning of nullary names."
+    },
+    {
+      "key": "gns",
+      "title": "Approximating the k-Multicut Problem",
+      "url": "https://viswa.engin.umich.edu/wp-content/uploads/sites/169/2014/08/k-multicut1.pdf#page=3",
+      "doi": "10.1145/1109557.1109625",
+      "locator": "Golovin, Nagarajan and Singh, SODA 2006, pp. 621–630, §2, proof of Lemma 2.1 in the authors’ text.",
+      "use": "Network-matrix argument for noncrossing multicuts on trees. We split vertices, orient the resulting tree and append penalty variables for unhit paths.",
+      "metadata_source": "https://api.crossref.org/works/10.1145/1109557.1109625",
+      "paper_key": "gns",
+      "paper_url": "https://doi.org/10.1145/1109557.1109625",
+      "paper_pages": "621–630"
+    },
+    {
+      "key": "clr",
+      "title": "Minimal multicut and maximal integer multiflow: A survey",
+      "doi": "10.1016/j.ejor.2003.10.037",
+      "url": "https://www-lipn.univ-paris13.fr/~letocart/SURVEY.pdf#page=8",
+      "locator": "Costa, Létocart and Roupin, European Journal of Operational Research 162 (2005), pp. 55–69, §§4.2.1–4.2.2, p. 62.",
+      "use": "Directed-tree multicut integrality, circulation and the distinction between directed trees and rooted trees. The naming relaxation adds path penalties.",
+      "metadata_source": "https://api.crossref.org/works/10.1016/j.ejor.2003.10.037",
+      "paper_key": "clr",
+      "paper_url": "https://doi.org/10.1016/j.ejor.2003.10.037",
+      "paper_pages": "55–69"
+    },
+    {
+      "key": "sch",
+      "title": "A Course in Combinatorial Optimization",
+      "url": "https://sites.math.washington.edu/~thomas/teaching/m514_web/SchrijverWBookmarks.pdf#page=146",
+      "locator": "Alexander Schrijver, Chapter 8, Theorem 8.1 and Exercise 8.19, pp. 134 and 146.",
+      "use": "Total unimodularity and directed spanning tree formulation. The application here uses only forward paths.",
+      "paper_key": "sch",
+      "paper_url": "https://sites.math.washington.edu/~thomas/teaching/m514_web/SchrijverWBookmarks.pdf",
+      "venue_version": "22 January 2009, title page",
+      "venue_metadata_source": "https://sites.math.washington.edu/~thomas/teaching/m514_web/SchrijverWBookmarks.pdf#page=1"
+    },
+    {
+      "key": "dgl",
+      "title": "Complexity of the critical node problem over trees",
+      "doi": "10.1016/j.cor.2011.02.016",
+      "url": "https://iris.unito.it/bitstream/2318/133531/1/cnpCOR.pdf#page=7",
+      "locator": "Di Summa, Grosso and Locatelli, Computers & Operations Research 38 (2011), author version, Proposition 2.1 and Remark 1, Properties 3.1 and 4.1, PDF pp. 7–8, 11 and 13.",
+      "use": "Tree critical nodes with general pair costs under a deletion budget. The two unit-connection properties cover unit and arbitrary node weights respectively.",
+      "metadata_source": "https://api.crossref.org/works/10.1016/j.cor.2011.02.016",
+      "paper_key": "dgl",
+      "paper_url": "https://doi.org/10.1016/j.cor.2011.02.016",
+      "paper_pages": "1766–1774"
+    },
+    {
+      "key": "clrorl",
+      "title": "A greedy algorithm for multicut and integral multiflow in rooted trees",
+      "doi": "10.1016/S0167-6377(02)00184-0",
+      "url": "https://www-lipn.univ-paris13.fr/~letocart/RootedTree.pdf#page=1",
+      "locator": "Costa, Létocart and Roupin, Operations Research Letters 31 (2003), pp. 21–27, introduction p. 21.",
+      "use": "Prior directed-tree reduction to circulation with negative-cost return arcs. See the 2006 correction for priority of the rooted greedy algorithm.",
+      "metadata_source": "https://api.crossref.org/works/10.1016/S0167-6377(02)00184-0",
+      "paper_key": "clrorl",
+      "paper_url": "https://doi.org/10.1016/S0167-6377(02)00184-0",
+      "paper_pages": "21–27"
+    },
+    {
+      "key": "clrerr",
+      "title": "Erratum to “A greedy algorithm for multicut and integral multiflow in rooted tress”",
+      "doi": "10.1016/j.orl.2005.11.002",
+      "url": "https://doi.org/10.1016/j.orl.2005.11.002",
+      "locator": "Costa, Létocart and Roupin, Operations Research Letters 34 (2006), p. 477, opening paragraph.",
+      "use": "The authors credit the earlier greedy method of Kolen.",
+      "metadata_source": "https://api.crossref.org/works/10.1016/j.orl.2005.11.002",
+      "paper_key": "clrorl",
+      "paper_url": "https://doi.org/10.1016/j.orl.2005.11.002",
+      "paper_pages": "477"
+    },
+    {
+      "key": "dgl12",
+      "title": "Branch and cut algorithms for detecting critical nodes in undirected graphs",
+      "doi": "10.1007/s10589-012-9458-y",
+      "url": "https://www.researchgate.net/publication/260319353_Branch_and_cut_algorithms_for_detecting_critical_nodes_in_undirected_graphs",
+      "locator": "Di Summa, Grosso and Locatelli, Computational Optimization and Applications 53 (2012), pp. 649–680, model (8)–(11), Proposition 1, equation (32).",
+      "use": "Undirected weighted connections with budgeted removal. The valid clique inequalities concern joint connectivity variables.",
+      "metadata_source": "https://api.crossref.org/works/10.1007/s10589-012-9458-y",
+      "paper_key": "dgl12",
+      "paper_url": "https://doi.org/10.1007/s10589-012-9458-y",
+      "paper_pages": "649–680"
+    },
+    {
+      "key": "orlin",
+      "title": "A Faster Strongly Polynomial Minimum Cost Flow Algorithm",
+      "url": "https://www.math.ubc.ca/~anstee/math523/StronglyPolynomialNetworkFlow.pdf#page=1",
+      "locator": "James B. Orlin, Operations Research 41 (1993), pp. 338–350, abstract p. 338 and §5.",
+      "use": "Capacitated general-network arithmetic bound for the circulation comparator.",
+      "doi": "10.1287/opre.41.2.338",
+      "metadata_source": "https://api.crossref.org/works/10.1287/opre.41.2.338",
+      "paper_key": "orlin",
+      "paper_url": "https://doi.org/10.1287/opre.41.2.338",
+      "paper_pages": "338–350"
+    },
+    {
+      "key": "ckl",
+      "title": "Maximum Flow and Minimum-Cost Flow in Almost-Linear Time",
+      "url": "https://arxiv.org/pdf/2203.00671#page=4",
+      "locator": "Chen, Kyng, Liu, Peng, Probst Gutenberg and Sachdeva, FOCS 2022, extended text arXiv:2203.00671, Theorem 1.1, PDF p. 4.",
+      "use": "Exact minimum-cost flow with high probability and logarithmic dependence on integral capacity and cost bounds.",
+      "metadata_source": "https://ieee-focs.org/FOCS-2022-Papers/pdfs/FOCS2022-4Bu7jGV9xIcveUWYj3oWoi/551900a612/551900a612.pdf#page=1",
+      "paper_key": "ckl",
+      "paper_url": "https://arxiv.org/abs/2203.00671",
+      "doi": "10.1109/FOCS54457.2022.00064",
+      "venue_pages": "612–623",
+      "venue_metadata_source": "https://doi.org/10.1109/FOCS54457.2022.00064"
+    },
+    {
+      "key": "pgi",
+      "title": "Computing Critical Nodes in Directed Graphs",
+      "url": "https://www.researchgate.net/publication/312077207_Computing_Critical_Nodes_in_Directed_Graphs",
+      "doi": "10.1137/1.9781611974768.4",
+      "locator": "Paudel, Georgiadis and Italiano, ALENEX 2017, problem definition and Theorem 2.2.",
+      "use": "Most critical single vertex for strong connectivity. Acyclic graphs here use one-way paths.",
+      "metadata_source": "https://api.crossref.org/works/10.1137/1.9781611974768.4",
+      "paper_key": "pgi",
+      "paper_url": "https://doi.org/10.1137/1.9781611974768.4",
+      "paper_pages": "43–57"
+    },
+    {
+      "key": "hlh",
+      "title": "An approximation algorithm for the k-prize-collecting multicut on a tree problem",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0304397520303893",
+      "locator": "X. Hou, W. Liu and B. Hou, Theoretical Computer Science 844 (2020), pp. 26–33, publisher text of the integer program for prize-collecting multicut on an undirected tree.",
+      "use": "Path constraints with priced slack for a disconnected-pair objective. Comparison of the displayed formulation only.",
+      "paper_key": "hlh",
+      "paper_url": "https://www.sciencedirect.com/science/article/pii/S0304397520303893",
+      "paper_pages": "26–33",
+      "doi": "10.1016/j.tcs.2020.07.014",
+      "metadata_source": "https://api.crossref.org/works/10.1016/j.tcs.2020.07.014",
+      "venue_url": "https://doi.org/10.1016/j.tcs.2020.07.014"
+    },
+    {
+      "key": "vdb",
+      "title": "A Deterministic Almost-Linear Time Algorithm for Minimum-Cost Flow",
+      "url": "https://arxiv.org/pdf/2309.16629#page=4",
+      "locator": "Van den Brand, Chen, Kyng, Liu, Peng, Probst Gutenberg, Sachdeva and Sidford (FOCS 2023), full version arXiv:2309.16629, §1.2, Theorem 1.1, PDF p. 4.",
+      "use": "Journal article §7.2 only. For m arcs, integral demands and capacities bounded in magnitude by U, and integral costs bounded by C, exact deterministic minimum-cost flow takes m^(1+o(1)) log U log C time. Use U = U₀ and C = 2 for the explicit circulation.",
+      "doi": "10.1109/FOCS57990.2023.00037",
+      "metadata_source": "https://dblp.org/rec/conf/focs/Brand0PKLGSS23",
+      "venue_key": "vdb",
+      "venue_url": "https://arxiv.org/abs/2309.16629",
+      "venue_pages": "503–514"
+    }
+  ]
+}

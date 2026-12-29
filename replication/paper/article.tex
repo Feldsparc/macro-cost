@@ -1,0 +1,2142 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\setlength{\belowcaptionskip}{6pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\opt}{\operatorname{OPT}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\key}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\dotnode}[3]{\put(#1,#2){\circle{18}}\put(#1,#2){\makebox(0,0){$#3$}}}
+\hypersetup{pdftitle={The price of a name in a finite term language}}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\begin{document}
+\begin{center}
+{\Large\bfseries The price of a name in a finite term language\par}
+\end{center}
+\begin{abstract}
+A name lets a document write a repeated subtree once and refer to
+it elsewhere. How much can a binding cost before choosing the best
+names becomes hard? For a finite set of ground terms, charge one per
+output, $p$ per definition including its root, and a fixed weight of
+at least one per written argument. Let $B$ be the cheapest total
+argument cost at a branching constructor. For fixed $p\le B$ a reduction
+to directed tree placement gives exact linear selection after
+subtree identification. This settles the unary case of a question of Kindermann et al.\
+(AAAI 2024). For each fixed rational $p>B$ the problem is APX-complete
+even for one tree over one branching symbol and one atom, with repeated
+arguments allowed. A sharp limit on consecutive omissions gives
+both a short exact table through the boundary and a polynomial
+covering algorithm with
+ratio $O(1+(p/h)^{1/2})$ for input prices, where $h$ is the minimum
+positive arity. This order is tight for the algorithm. On candidate forests
+a quadratic algorithm handles arbitrary binary prices. It extends to bounded cycle rank by conditioning
+on the demand or weight transmitted across a cut. Even the
+better of two natural pruning orders has worst-case ratio
+$\Theta(p/\log p)$ as $p$ grows. We determine the exact worst-case
+cost of full sharing over signatures with bounded arity when multiple
+outputs are allowed. With unit weights, unary and binary symbols and price two,
+the maximum ratio is $11/9$.
+\end{abstract}
+
+\section{Introduction}
+
+Adding a keyword to every definition can change the complexity of
+compression. Suppose each symbol costs one token. A name and the
+root of its defining expression cost two tokens together. Adding a
+keyword raises that price to three. With binary constructors the
+change takes optimal naming from linear selection after identifying
+equal subtrees to APX-completeness. With unary and ternary constructors
+the same price increase leaves selection tractable, even though the
+algorithm may now have to discard several consecutive names at once.
+
+Consider the outputs $f(a)$, $f^2(a)$ and $f^3(a)$, written with nine
+nodes in total. At price two, naming either of the two shorter terms
+alone breaks even. Naming both costs ten. At price three each single
+name costs ten in total and using both costs twelve. This small example
+shows why local comparisons can depend on other naming choices.
+
+Kindermann, George, Parsia and Sattler~\cite{kgps} ask how to minimize
+the total size of a language and its definitions. Their Problem~3
+permits nesting, so one definition can use another. They solve it in
+the absence of unary symbols. Their Outlook leaves the general case
+open. We answer that question for their size convention and identify
+the exact price boundary for every fixed signature in our model.
+The separate variant that prohibits nesting is outside our scope.
+
+\paragraph{Mechanism and results.}
+A definition pays for its root and binding. The argument slots of
+each written body have fixed prices. Charge one copy of each body
+first. Omitting a name sends every extra copy to every immediate
+subterm. Keeping the name stops this flow. If the price does not
+exceed the cheapest branching cost, every unsettled body has just
+one continuation. Above the boundary, two continuations suffice
+to encode independent-set choices even in unordered syntax.
+
+A limit on how far copies can travel links the two regimes. In a
+long run of omissions, restoring a middle name would save both many
+copies and many slots per copy. The resulting sharp cutoff yields a
+short table for the directed placement problem of Cidon et
+al.~\cite{cks}. For a general acyclic graph it reduces an
+exponential path objective to implicit bounded-frequency
+covering~\cite{vaz}. An exact alternative uses tree decompositions
+\cite{bk} with two counts per boundary vertex.
+
+When the undirected graph of remaining choices is a forest,
+a single edge separates the starting and ending factors of each
+crossing path. A lower envelope at each edge gives a quadratic
+algorithm independent of the numerical price. Even on a triangle
+the corresponding path relaxation can have a gap. We extend the
+algorithm to bounded cycle rank by choosing an extreme vertex of
+the part that survives leaf removal. Its envelope lists the possible
+amounts to send to the rest of the graph. Appendix~\ref{app:uniform}
+adapts earlier piecewise linear tree techniques~\cite{lls,sf}.
+
+A simpler strategy tests each name once, pruning it if this saves
+space. Even the better of two opposite traversals can lose a
+factor of order $p/\log p$ on binary syntax. We give matching bounds
+by tracking excess copies and constructing two oppositely directed
+trees. The covering method improves this dependence to square-root
+order, which a family of paths attains for that method. Repeatedly
+choosing the best immediate saving behaves well on these examples.
+On stars it can lose a cube-root factor. Which side of the star
+contains the shared body determines how arity enters this bound.
+
+We also give
+the exact penalty for the natural policy of naming every repeated,
+undominated nonconstant subterm. A bound on arity has a measurable
+effect. At price two the worst ratio with unary and binary symbols
+is $11/9$, whereas allowing arbitrarily large arities gives a
+supremum of $5/4$.
+
+\paragraph{Related objectives.}
+Cheney~\cite[Part 2, Definition 1.1.6]{cheney} budgets both
+encodings and a term dictionary that can use parameters.
+Here the parse is fixed and all names are nullary.
+A minimal graph with one node per distinct subtree records sharing by
+edges~\cite{xml}. A document also pays for each definition. Pruning in
+parameterized tree grammars~\cite[\S IV.D]{gram} uses closely
+related copy savings and considers rule ranks. We compare both orders
+of pruning at a common declaration price. In string substitution
+schemes~\cite[Theorem 2]{storer} the pointer length is charged per use,
+and a string grammar~\cite[Theorem 1]{small} can choose the parse.
+Neither operation is available when all references are leaves at
+prescribed subtree boundaries. In program inlining, a call can be
+cloned at one site and the cost measured after compilation~\cite[\S3.1]{asp}.
+Hardness using branch simplification and padding~\cite[Theorem 7.1]{inline}
+also involves transformations outside exact syntax. Even with unlimited
+registers, classical two-address code generation charges instructions
+for evaluation and storage~\cite[\S2.2]{aho}. Our only requirement is
+that substitution recover the given terms.
+
+Materializing a shared node in a fixed query plan~\cite[\S3.2]{mqo}
+also has a cost. The operator and reuse costs of a plan differ
+from a fixed price per written argument. A guarantee on the benefit
+of sharing~\cite{mqobenefit} measures savings relative to an unshared
+plan. We measure the ratio of final costs. A bound on one need not
+control the other when the unshared plan can be exponentially large.
+
+Critical-node problems typically constrain the number or weight
+of deleted sites. On undirected trees the distinction between
+unit and general pair costs is essential~\cite{dgl,dgl12}.
+Strong connectivity in directed graphs~\cite{pgi} is already
+trivial on our acyclic inputs. The closer analogy is a multicut
+with a penalty for each unseparated pair~\cite{hlh}. Our prices
+are for vertices and every directed path contributes, even when
+several paths have the same endpoints.
+
+\section{Statements and notation}\label{sec:statements}
+
+A constructor has a finite list of slots with position labels. A term
+is a finite rooted tree whose nodes are constructor applications. An
+atom has arity zero. Equality requires the same constructor and arity
+and the same multiset of (position label, child term) pairs.
+Consequently distinct labels give ordered arguments and a common
+label gives unordered arguments with multiplicity. The first $b$
+positions may be ordered and the remaining ones unordered. This
+covers the mixed order in~\cite[Definitions 1--3]{kgps}. Unless
+specified, identical children are allowed. Arity may be part of an
+application, as with variadic symbols. For each constructor and
+arity used, the allowed labels and binary rational slot weights
+must be explicit or computable in polynomial time with polynomial
+output length. This is automatic for a fixed finite ranked signature.
+A fixed variadic schedule alone need not have this property.
+
+A \emph{language} is a finite set of ground terms, provided as trees or
+an acyclic graph. A \emph{document} contains output terms and acyclic
+definitions of fresh, nullary names. Each body begins with a constructor
+of positive arity. The names may occur as leaves in outputs and bodies.
+Expansion must produce precisely the language as a set. No equations
+other than the prescribed argument permutations are allowed.
+
+Every written slot costs a rational weight at least one, depending on
+the constructor, arity and position label, independently of its
+occupant. Every application pays the sum of all its slot weights,
+so only this total affects the cost. Labels still determine equality.
+For $R$ written outputs and $K$ definitions, the objective is
+\begin{equation}\label{eq:cost}
+  \cost = R + pK + \sum_s w_s,\qquad p>0 .
+\end{equation}
+The sum runs over all written slots, including those occupied by references. A reference that is itself
+an output pays only its output root. With unit weights, the written
+forest has as many nodes as edges plus $R+K$. The additional binding
+token of~\cite[Definition 10]{kgps} and~\cite[Definition 3.6]{ext}
+gives precisely~\eqref{eq:cost}
+at $p=2$. Their definitions and outputs can therefore be used in either
+direction without changing size. We count symbols, with no dependence
+on identifier length.
+
+Let $B$ be the least total slot weight of a constructor of arity at
+least two, or $+\infty$ when none exists. For the classification assume
+a fixed signature with an atom and fixed weights, with the least cost
+attained when finite. Signatures and weights supplied as input are
+also allowed for the upper bound. All rationals, including $p$, are
+in binary. Write $h$ for the minimum positive arity. If there are
+only atoms, the cost is simply $R$ and no arity parameter is needed.
+
+\begin{theorem}[Branching threshold]\label{th:main}
+For $p\le B$ a minimum document can be constructed in polynomial time.
+After identifying equal subtrees, selection takes
+$O(V+E+k\log(1+k))$ arithmetic operations on a graph with $V$
+vertices and $E$ slots, where $k\le V$ counts the candidates
+defined below. For each fixed $p\le B$, selection takes $O(V+E)$.
+These bounds exclude writing out the document.
+
+For every fixed rational $p>B$ the budget decision problem is
+NP-complete and the minimization problem is APX-complete under
+AP-reductions. Hardness holds for one explicitly written tree over one
+cheapest branching constructor and one atom, for any fixed grouping of
+the slots by label.
+\end{theorem}
+
+The upper bound uses only the constructors present on an input.
+For unit weights $B$ is the least branching arity. On a purely
+unary signature every price is tractable. The decision problem asks
+whether a document of cost at most a given budget exists. For
+optimization we represent a solution by its set of named subterms
+and clear common denominators. The normalization below justifies
+this representation. The empty language costs zero throughout.
+
+\paragraph{Guide to the results.}
+The candidate graph has one vertex per remaining choice of name.
+Take the maximum cycle rank over components. Write $\delta$ for
+the recursion depth in Theorem~\ref{th:core}.
+Write $P=\lceil p/h\rceil$. Time bounds count arithmetic operations
+after interning. The last four rows compare written costs to optimum.
+\begin{center}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Setting & Result & Statement\\
+\midrule
+$p\le 2$ & Linear selection & Cor.~\ref{cor:linear}\\
+$p\le B$ & Linear for fixed $p$, near-linear otherwise & Thm.~\ref{th:main}\\
+Fixed $p>B$ & APX-complete even for one output & Thm.~\ref{th:main}\\
+Width $t$ given & $P^{O(t+1)}$ times a polynomial & Thm.~\ref{th:width}\\
+Forests & $O(V+E+k^2)$ for binary prices & Thm.~\ref{th:forest}\\
+Max.\ cycle rank $r$ & $O(V+E+(k+1)^\delta k^2)$, $\delta\le r$ & Thm.~\ref{th:core}\\
+\midrule
+Full sharing & Sharp bound by price and arity, \eqref{eq:ratio} & Thm.~\ref{th:ratio}\\
+Color or cover & Sharp $O(1+\sqrt{p/h})$ for the better of the two & Thms.~\ref{th:approx}, \ref{th:limits}\\
+Two traversals & Even the better one loses $\Theta(p/\log p)$ & Thm.~\ref{th:greedy}\\
+Adaptive deletion & Stars, sharp orders $(p/h)^{1/3}$ in and $p^{1/3}$ out & Thm.~\ref{th:star}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{A normal form and the marginal cost}\label{sec:normal}
+
+Identify equal subtrees bottom up by sorting pairs of position labels
+and child identifiers. By induction two nodes receive the same
+identifier exactly when their terms are equal. Retain only reachable
+nodes, count parallel edges separately, and deduplicate the roots.
+Write $d(v)$ for the number of incoming slots in this graph, plus one
+if $v$ is an output root. In particular a root that occurs within
+another output has at least two incoming positions. Let
+\[
+   D=\{v:\ v\mbox{ is nonconstant and }d(v)\ge 2\}.
+\]
+We call naming precisely $D$ \emph{full sharing}. Among repeated
+nonconstant terms this is equivalent to excluding those dominated by
+a proper superterm as in~\cite[Definition 5.1]{ext}. Indeed, equal
+occurrence counts of the term and its superterm force exactly one
+occurrence inside each copy of that superterm and none elsewhere.
+There is a unique incoming slot in the graph. Conversely a repeated
+term with a sole incoming slot occurs exactly once per copy of its
+immediate parent.
+
+\begin{lemma}\label{lem:normal}
+An optimum can be chosen with one output per target, distinct named
+expansions all in $D$, and every visible occurrence of a named
+expansion replaced by its name, except at the root of its own body.
+\end{lemma}
+\begin{proof}
+Discard duplicate outputs and unused definitions. Consolidate names
+with identical expansions by redirecting their references. This
+preserves acyclicity because every reference in a body expands to
+a strict subtree. Every remaining definition expands to a subterm
+of a target. For a given set of expansions use their names top down,
+starting just below each definition root. The incoming position
+costs the same either way and a nonconstant body adds positive slot
+cost. This choice is optimal for the set and realizes it by strict
+subtree descent.
+
+Every distinct parent is written at least once, so a name for $v$
+has at least $d(v)$ uses. Consider a name with $d(v)=1$. A single
+written use can be inlined, saving $p$. Otherwise the sole incoming
+slot is in an unnamed parent $u$ with $m\ge 2$ written copies.
+Move the name to $u$. Each old copy of $u$ referenced $v$ once.
+The new body writes that surrounding context once, and the old
+body of $v$ once. All other uses of $u$ become references to it.
+The same binding price now saves $m-1$ copies of a positive-cost
+context. Repeat until no such name remains. Between deletions each
+move increases the sum of named subtree heights, bounded by $V^2$.
+\end{proof}
+
+Let $F$ denote the cost of full sharing. In it every node with children
+has one written body, since all nonconstant nodes outside $D$ have only
+one incoming position. Thus $F=R+p|D|+\sum_s w_s$ with the sum over
+graph slots. For $v\in D$ let $w(v)$ sum the slot weights in its body
+through all private subterms, stopping at an atom or another name.
+Here a private subterm is a nonconstant node of indegree one.
+These bodies, together with the written outputs, partition the slots.
+
+\begin{lemma}\label{lem:delta}
+Omitting a name with $m$ uses and current body weight $t$ changes
+the cost by $(m-1)t-p$. An optimum exists that keeps every name
+in $D$ with $(d(v)-1)w(v)\ge p$.
+\end{lemma}
+\begin{proof}
+Inlining replaces one body with $m$ copies and removes the binding.
+Omitting other names can only increase the use count or the body
+weight weakly. Every removed body was used at least once, so at
+least one copy of its contents remains, and an existing body can
+only acquire slots. Starting from any solution of Lemma~\ref{lem:normal},
+restore each of the indicated names. The reverse omission would
+cost at least $(d(v)-1)w(v)-p\ge0$.
+\end{proof}
+
+Call the remaining members of $D$ \emph{candidates}. If there are
+no unary symbols and $p\le B$, no candidate exists. In that case
+full sharing is optimal.
+
+\section{Propagation of extra copies}\label{sec:paths}
+
+Fix the names with $(d(v)-1)w(v)\ge p$ as permitted by
+Lemma~\ref{lem:delta}. A different optimum need not keep them. With unit slots
+at price two, $g(f(a,a),f(a,a))$ costs seven with or without a
+name for $f(a,a)$. We keep such ties throughout.
+
+Let $U$ consist of the $k$ remaining candidates. For each $v\in U$
+follow its body through private subterms. Draw an arc to $u\in U$
+for each slot reaching $u$ at the boundary of this body. Write
+$m_{vu}$ for the multiplicity. A private vertex has a single incoming
+slot, so the interiors of these bodies are disjoint. One scan visits
+all their slots. The candidate graph is acyclic since arcs lead to
+proper subterms. Put
+\[
+        a_v=d(v)-1,\qquad H_0=F-pk.
+\]
+Here $a_v\ge 1$. If $S\subseteq U$ is the set of candidates kept,
+let $y_v$ count written copies of the body of $v$ beyond the first.
+
+\begin{lemma}[Copies and runs]\label{lem:path}
+For any price,
+\begin{align}
+ y_v&=\begin{cases}0&v\in S,\\
+       a_v+\sum_u m_{uv}y_u&v\notin S,
+       \end{cases}\label{eq:copy}\\
+ C(S)&=H_0+p|S|+\sum_{v\in U}w(v)y_v.\label{eq:written}
+\end{align}
+In an optimum keeping as many
+names as possible in this normal form, every directed path of $j$
+omitted candidates satisfies
+\begin{equation}\label{eq:run}
+           h\left\lfloor (j+1)^2/4\right\rfloor < p .
+\end{equation}
+The cutoff is sharp even on unary paths when $h=1$.
+\end{lemma}
+\begin{proof}
+Each of the $d(v)$ positions occurs once in the full document. Every
+additional copy of an incoming body contributes one extra occurrence
+per exit to $v$. A retained definition absorbs all these occurrences
+and writes its body once. An omitted one writes a body per occurrence.
+This proves~\eqref{eq:copy}. The first copies, including their private
+interiors, are paid for in $H_0$. This gives~\eqref{eq:written}.
+
+Along the stated path the $i$th vertex has $y_v\ge i$ by induction.
+Its current inlined body contains at least the $j-i+1$ bodies
+from there to the end of the path. Each contributes at least $h$ in
+direct slots. Restoring its name saves at least $hi(j-i+1)-p$.
+This must be negative, even accounting for ties. Maximize over $i$.
+
+For sharpness take unit slots and output $f(a),\ldots,f^{j+1}(a)$.
+In the direct document the $i$th proper nonconstant prefix, in
+decreasing order of height, has $i+1$ copies and $j-i+1$ slots.
+The best single saving is exactly $\lfloor(j+1)^2/4\rfloor-p$.
+Further restorations can only decrease a remaining saving weakly.
+Thus above this price pivot the empty dictionary is optimal and
+no name can tie it. At the pivot a middle name ties direct writing.
+Below it direct writing loses.
+\end{proof}
+
+\subsection{A fixed charge on a directed tree}
+
+Suppose $p\le B$. A candidate has $w(v)<p$, so its entire body
+before the next name or atom is a unary path. Each candidate has
+at most one successor, so an undirected cycle would give a
+directed cycle. The resulting forest points toward its sinks. Write $\mathcal{P}(v)$ for the predecessors of $v$. Attach a free
+dummy stop beyond each sink. The link from $v$ to its successor
+or dummy has length $w(v)$.
+
+\begin{figure}[t]
+\centering
+\hrule\smallskip
+\setlength{\unitlength}{1pt}
+\begin{picture}(338,82)
+\put(0,74){\makebox(156,0){\small\bfseries (a) Consecutive omissions}}
+\put(182,74){\makebox(156,0){\small\bfseries (b) A subdivided edge}}
+\put(169,8){\line(0,1){56}}
+\dotnode{14}{31}{f^3}
+\dotnode{56}{31}{f^2}
+\dotnode{98}{31}{f}
+\dotnode{140}{31}{a}
+\put(23,31){\vector(1,0){24}}
+\put(65,31){\vector(1,0){24}}
+\put(107,31){\vector(1,0){24}}
+\put(14,58){\vector(0,-1){18}}
+\put(56,58){\vector(0,-1){18}}
+\put(98,58){\vector(0,-1){18}}
+\put(77,7){\makebox(0,0){\footnotesize Three output positions}}
+\dotnode{197}{31}{u}
+\dotnode{239}{31}{x}
+\dotnode{281}{31}{y}
+\dotnode{323}{31}{v}
+\put(206,31){\vector(1,0){24}}
+\put(272,31){\vector(-1,0){24}}
+\put(290,31){\vector(1,0){24}}
+\put(260,54){\makebox(0,0){\footnotesize $y$ is a source, $x$ is a sink}}
+\put(260,7){\makebox(0,0){\footnotesize Two fresh vertices per edge}}
+\end{picture}
+\smallskip\hrule
+\caption{Arrows point into subterms. In (a) $f^i$ denotes $f^i(a)$.
+At price three both possible names must be omitted. In (b) an
+independent set of original vertices can take one of $x,y$ for each
+edge. Taking both original endpoints rules out both new vertices.
+Subdivision also prevents four-cycles. When $q=1$ and $r=2$ in
+Section~\ref{sec:hard}, two tagless vertices with the same pair
+of successors would form just such a cycle.}
+\label{fig:two}
+\end{figure}
+
+Equations~\eqref{eq:copy}--\eqref{eq:written} give a directed
+placement problem. Each site generates $a_v$ units of demand.
+Opening a site for $p$ absorbs all local and arriving demand.
+Otherwise the total travels to the successor at cost $w(v)$ per
+unit. These are exactly the storage and traffic charges for a single
+object in Cidon, Kutten and Soffer~\cite[\S\S2.2--3.1]{cks}.
+A stored copy incurs no extra delivery charge. To place demand at
+leaves only, give each site a request leaf, forbid storage there by
+a cost above that of opening all sites, and subtract the constant
+access cost. The dummy supplies the object at the root. Every choice
+of the original sites then corresponds to the same choice of names,
+with $H_0$ added to the placement cost. The proxy model of Li et al.~\cite[eqs.~(2)--(3)]{li}
+prescribes the number of facilities.
+
+Let $Q_v(x)$ be minimum placement cost in the predecessor tree
+of $v$ with a free external stop at distance $x\ge0$ downstream.
+Cidon et al.\ use the nearest copy as a boundary condition.
+At $x=0$ a free stop serves $v$, so
+$Q_v(0)=\sum_{u\in \mathcal{P}(v)}Q_u(w(u))$. Subtract this value and put
+$g_v(x)=Q_v(x)-Q_v(0)$. Opening resets each predecessor's distance
+to $w(u)$. Passing demand adds $x$ to that distance. Since the
+predecessor trees are disjoint,
+\begin{equation}\label{eq:place}
+ g_v(x)=\min\left\{p,\ a_v x+
+ \sum_{u\in \mathcal{P}(v)}\big[g_u(w(u)+x)-g_u(w(u))\big]\right\}.
+\end{equation}
+Summing $Q_v(w(v))$ over the sinks telescopes to
+$\sum_{v\in U}g_v(w(v))$.
+Add $H_0$ to obtain the minimum written cost.
+
+For a reference algorithm, tabulate~\eqref{eq:place} at every distance
+from each site to a downstream stop, including the dummy. This
+\emph{unrestricted nearest-stop table} takes $O(k^2)$ work and space.
+The reference code charges first copies inside the table. At distance
+$x$ it stores $Q_v(x)+x+\sum_u w(u)$, summing over sites $u\ne v$
+with a directed path to $v$. These added charges are independent of
+the decision at $v$.
+
+\paragraph{Only a short table is needed.}
+Let $L$ be the first positive integer $j$ violating~\eqref{eq:run}.
+For each vertex tabulate the distances to its successive downstream
+stops, beginning with the immediate successor and counting the dummy.
+Passing at the $j$th stop would complete a run of $j$ omissions.
+At $j=L$ force opening. This restriction can change conditional
+values, but Lemma~\ref{lem:path} preserves the global minimum.
+
+At nearer stops use~\eqref{eq:place} with the restricted tables.
+Passing uses entry $j+1$ of each predecessor, opening its first entry.
+The free-stop normalization also uses those first entries. Induction
+on predecessor trees proves the recurrence with this restriction.
+Each row is nondecreasing by induction, including the
+forced value $p$. Store entries only until the first opening,
+taking ties in favor of opening. All later relevant entries have
+value $p$. Trace back from each sink, resetting to the first
+entry on opening.
+
+There are at most $\min(k,L)$ trials per row. Summing
+$1+|\mathcal{P}(v)|$ over vertices gives at most $2k$. Including the graph
+scan, the time and space are $O(V+E+k\min(k,L))$. Since
+$L=O(1+\sqrt{p/h})$, fixed prices give linear selection.
+Appendix~\ref{app:uniform} gives a uniform bound for input prices.
+Sorting and interning take polynomial time in the input bits.
+Scaling by a common denominator adds polynomially many bits.
+Every extra copy in a unary component has an origin among the
+$\sum_v a_v$ units of demand and follows at most $k$ links.
+Thus even on graph input the chosen document has polynomial length
+in this regime. Writing it costs additional time proportional to
+its length.
+
+\paragraph{Why independent omissions need a separate argument.}
+At $p=3$ in Figure~\ref{fig:two}(a), writing directly costs nine,
+either single name costs ten, and both together cost twelve.
+Forbidding consecutive omissions would miss the optimum. At prices up
+to two the situation simplifies.
+
+\begin{corollary}\label{cor:linear}
+For $p\le2$, selection takes linear work after interning. With unit
+weights a pass from outer terms toward inner terms is exact.
+\end{corollary}
+\begin{proof}
+At $p\le1$ no candidate exists. Otherwise every candidate has
+$d(v)=2$ and a single slot of cost $w(v)<p$ ending immediately at
+a name or atom. If consecutive vertices are omitted, the lower one
+has at least three written copies. Restoring it increases cost by at
+most $p-2w(v)\le0$. Repeat until the omitted set is independent.
+Conversely any independent set can be omitted for additive savings
+$p-w(v)$ per vertex, since a retained name separates any two omissions
+on a path.
+
+With $A(v)$ and $C(v)$ the maximum savings upstream when $v$ is
+omitted and kept respectively, the forest recurrence is
+\[
+ A(v)=p-w(v)+\sum_{u\in \mathcal{P}(v)} C(u),
+ \qquad C(v)=\sum_{u\in \mathcal{P}(v)}\max\{A(u),C(u)\}.
+\]
+Subtract the larger saving at each sink from $F$ and trace back.
+In a unit-weight instance every saving is equal. Process candidates
+in parent-first order, omitting each available vertex and excluding
+its neighbor from further consideration. That vertex is isolated
+or a leaf in the remaining forest. Some maximum independent set
+contains it, by exchanging its neighbor if necessary. Induction
+proves optimality.
+\end{proof}
+
+\section{The worst-case cost of full sharing}\label{sec:ratio}
+
+\begin{theorem}[Sharp price of full sharing]\label{th:ratio}
+Fix $1\le h\le b$. Over nonempty finite languages with unit slots
+and signatures of least positive arity $h$ and maximum arity at
+most $b$, the maximum of $F/\opt$ is
+\begin{equation}\label{eq:ratio}
+ \rho=1+\begin{cases}
+ \displaystyle\max\left\{0,\frac{p-1}{4+1/b},
+                     \frac{2p-3}{8+1/b}\right\}& h=1,\\[10pt]
+ \displaystyle\max\left\{0,\frac{p-h}{2h+2+1/b}\right\}&h\ge2.
+ \end{cases}
+\end{equation}
+This is an upper bound with arbitrary slot weights at least one.
+Without an arity cap the sharp supremum for unit weights is
+$1+\max\{0,(p-h)/(2h+2)\}$.
+\end{theorem}
+
+Sharpness allows several outputs and a choice of signature.
+At $h=1$ and $b=p=2$ take $x=f(c)$, $y=f(d)$ and output $x,y,g(x,y)$.
+These letters abbreviate subtrees in the example. Writing directly
+costs nine. Full sharing pays for three outputs, four slots and
+two names, for eleven in total.
+
+\begin{proof}
+Full sharing is optimal for $p\le h$ by Lemma~\ref{lem:delta}.
+Otherwise take a normalized optimum of cost $C$. Write $O$ for
+the members of $D$ it omits and $n=|O|$. Assume $n>0$, since
+$C=F$ otherwise.
+
+Work in the original graph of distinct subtrees, before contracting
+private interiors. Count the $I$ direct slots from $O$ into $O$,
+including multiplicities. At $v\in O$ let $i_v$ be the number of
+such incoming slots and $m_v$ the number of written copies. Call
+$v$ a source if $i_v=0$. With $s$ sources we have $I\ge n-s$.
+Every other incoming position supplies at least one copy and every
+internal one at least two. Thus $m_v\ge d(v)+i_v$. Each extra copy
+contributes at least $h$ direct slots beyond the first copy, giving
+\begin{equation}\label{eq:gain}
+          F-C\le (p-h)n-hI .
+\end{equation}
+
+Charge one written instance of each external position reaching $O$
+and every slot of every written copy of each $v\in O$. No position
+is counted twice since an external position has no parent in $O$.
+Writing $r_v$ for arity, these charges total
+\[
+ M=\sum_{v\in O}\big(d(v)-i_v+r_vm_v\big)
+   \ \ge\ 2(h+1)n+(h-1)I .
+\]
+
+\emph{The extra charge for parents.}
+A source has at least two incoming positions, at most one an output.
+Choose one direct parent for each source. None belongs to $O$ and
+there are at least $\lceil s/b\rceil$ distinct chosen parents.
+Charge each such parent one additional unit, just once.
+\begin{itemize}
+\item A named parent pays from its binding, since $p>h\ge1$.
+\item A private parent has a unique incoming position. If this is
+an output or comes from outside $O$, use it. The position leads
+to the private parent itself, outside $O$.
+\item Otherwise this private parent occurs inside an omitted parent
+and is written at least twice. Reserve its first copy for the external
+charges in $M$. Its second copy supplies an unused slot to the source.
+\end{itemize}
+Distinct parents give distinct charges. The extra slots in the last
+case point into $O$, whereas the extra incoming positions in the
+second case point outside it. Hence
+\[
+                         C\ge M+\lceil s/b\rceil .
+\]
+When $h\ge2$, $(h-1)I\ge(n-s)/b$, so $C\ge(2h+2+1/b)n$.
+Apply~\eqref{eq:gain}.
+
+\emph{Unary terms.}
+If $h=1$, let $J$ count internal slots leaving nonsources.
+Each such slot occurs at least three times, supplying at least $J$
+extra copies in aggregate beyond $d(v)+i_v$. The sources send
+$I-J$ internal slots. Even their first copies contribute at least
+$\max(0,I-J-s)$ slots beyond the first slot per source.
+Consequently
+\[
+ M\ge4n+J+\max(0,I-J-s)\ge4n+\max(0,n-2s).
+\]
+With $x=s/n$, the excess satisfies
+\[
+ \frac{F-C}{C}\le\frac{p-2+x}{4+x/b+\max(0,1-2x)}.
+\]
+The numerator is nonnegative at feasible $x$. Up to $1/2$ it
+increases while the denominator decreases. From $1/2$ to one the
+ratio of affine functions is monotone or constant. Evaluating at
+$1/2$ and one gives the two unary fractions in~\eqref{eq:ratio}.
+
+\emph{Finite equality examples.}
+Take distinct atoms $z_i$, for $1\le i\le b$, and put
+$x_i=f(z_i,\ldots,z_i)$ with $h$ arguments. Output all $x_i$ and
+$g(x_1,\ldots,x_b)$. Direct writing costs $1+(2h+2)b$.
+Full sharing adds $b(p-h)$. When $h=1$ also put $y_i=f(x_i)$ and
+output all $x_i$, all $y_i$ and $g(y_1,\ldots,y_b)$.
+Direct writing costs $1+8b$ and full sharing adds $b(2p-3)$.
+Here each $x_i$ has three direct copies but only two incoming
+positions in the graph. Use distinct $f,g$ even at $b=1$.
+Figure~\ref{fig:eq} illustrates both unary examples.
+
+Since optimum costs at most direct writing, the better example
+attains the upper bound whenever it exceeds one.
+The two unary fractions agree at $p=4b+2$. At any fixed $p$ the
+first eventually dominates as $b$ increases. Taking the limit gives
+the stated supremum.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\hrule\smallskip
+\setlength{\unitlength}{1pt}
+\begin{picture}(330,96)
+\put(0,88){\makebox(155,0){\small\bfseries (a) One unary level}}
+\put(175,88){\makebox(155,0){\small\bfseries (b) Two unary levels}}
+\put(165,3){\line(0,1){75}}
+\dotnode{23}{50}{g}
+\dotnode{65}{67}{x_1}
+\dotnode{65}{33}{x_2}
+\dotnode{115}{67}{z_1}
+\dotnode{115}{33}{z_2}
+\put(31,54){\vector(2,1){26}}
+\put(31,46){\vector(2,-1){26}}
+\put(74,67){\vector(1,0){32}}
+\put(74,33){\vector(1,0){32}}
+\dotnode{189}{50}{g}
+\dotnode{231}{67}{y_1}
+\dotnode{231}{33}{y_2}
+\dotnode{273}{67}{x_1}
+\dotnode{273}{33}{x_2}
+\dotnode{315}{67}{z_1}
+\dotnode{315}{33}{z_2}
+\put(197,54){\vector(2,1){26}}
+\put(197,46){\vector(2,-1){26}}
+\put(240,67){\vector(1,0){24}}
+\put(240,33){\vector(1,0){24}}
+\put(282,67){\vector(1,0){24}}
+\put(282,33){\vector(1,0){24}}
+\put(0,7){\makebox(155,0){\footnotesize Three outputs, direct cost 9}}
+\put(175,7){\makebox(155,0){\footnotesize Five outputs, direct cost 17}}
+\end{picture}
+\smallskip\hrule
+\caption{The two equality families for $h=1$, $b=2$. Every
+nonconstant vertex is an output. In (b) each $x_i$ occurs once
+alone, once in $y_i$ and once inside the binary output. Both
+families reach ratio three at $p=10$.}\label{fig:eq}
+\end{figure}
+
+\section{Above the branching threshold}\label{sec:hard}
+
+Fix a rational price $p>B$. Take one constructor $f$ of arity $r$
+and cost $B$, and one atom $z$. We first describe the combinatorial
+choices required in the graph of distinct terms. We then realize them
+without any extra constructor symbols.
+
+\subsection{The graph of choices}
+
+Use maximum independent set in simple graphs of maximum degree three,
+which is APX-complete~\cite[Theorem 3.2]{cubic}. Let $G$ be such a
+nonempty graph with $n$ vertices and $m$ edges. Orient its edges
+with both indegree and outdegree at most two. Pair odd-degree vertices
+within each connected component, add temporary edges allowing parallel
+copies, orient an Euler tour and delete the temporary edges. Augmented
+degrees are even and at most four.
+
+Replace each oriented edge by $u\to x\leftarrow y\to v$ as in
+Figure~\ref{fig:two}(b). In the resulting graph $H$ there are
+$N=n+2m$ vertices and $3m$ arcs. Both directional degree bounds
+remain two. Every directed path has at most two arcs because each
+$y$ is a source, each $x$ a sink and the original vertices are mutually
+nonadjacent. Write $\alpha$ for independence number, ignoring orientations.
+
+\begin{lemma}\label{lem:sub}
+$\alpha(H)=\alpha(G)+m$. An independent set of size $s$ in $H$
+gives one in $G$ of size at least $s-m$ in polynomial time.
+\end{lemma}
+\begin{proof}
+Each independent set of $G$ extends by one internal vertex per original
+edge. Conversely, an independent set in $H$ uses at most one internal
+vertex per original edge, and none when it selects both original
+endpoints. If $b_0$ edges have both endpoints selected, at least
+$s-m+b_0$ original vertices are selected. Delete one endpoint of every
+such edge still uncovered. At most $b_0$ deletions suffice.
+\end{proof}
+
+Choose
+\[
+ q=\lceil p/B\rceil-1,\qquad a=qB,\qquad
+ \Delta=p-a,\qquad \tau=\lceil p\rceil+2.
+\]
+Here $q\ge1$ and $0<\Delta\le B\le a$. We want one name per vertex
+with two incoming positions and body cost $a$. Omitting it in
+isolation then saves $\Delta$, and an extra copy costs at least
+as much as that saving.
+
+\subsection{Encoding with one constructor}
+
+Number the vertices $1,\ldots,N$. Form $t_0=z$ and
+$t_i=f(t_{i-1},z,\ldots,z)$ through $i=N+1$. The first $N$
+nonconstant terms serve as \emph{tags}. The last is a marker.
+
+Represent vertex $i$ by a chain of $q$ applications of $f$, with the
+last slot in each nonterminal node continuing the chain. Its
+$q(r-1)+1$ open slots, in order from the start, receive the terms
+of its outgoing neighbors in a fixed order and then copies of $t_i$.
+Build these terms in reverse topological order. There are at most two
+neighbors. The final open slot belongs to the terminal node and holds
+$t_i$ unless $q=1$, $r=2$ and there are two successors.
+
+Make one list of entries containing $2-\deg_H^-(i)$ copies of each
+vertex term and $\tau$ copies of each tag. The number of entries is
+$\ell_0=2N-3m+\tau N$. Each list node is an application of $f$ to its entry,
+the rest of the list and $r-2$ copies of $z$. End the list at the
+marker and use the whole list as the only output. The indicated
+positions are fixed before any permutations. Every vertex is reached,
+since every source is listed.
+
+\begin{lemma}\label{lem:recognize}
+Even with all argument labels forgotten, distinct vertices give
+distinct terms. Each proper chain suffix is private to its vertex
+and has indegree one. The only members of $D$ are the $N$ vertex
+terms and the $N$ tags.
+\end{lemma}
+\begin{proof}
+Tags and marker differ by height. Each has a direct atom argument,
+whereas no vertex or internal suffix does. Only list nodes contain
+the marker as a proper subterm. They are pairwise distinct by size.
+
+On a vertex or chain suffix, count internal nodes down to the frontier
+of tags, stopping at each tag without counting it. Count occurrences,
+including repetitions. A vertex has count divisible by $q$, by
+induction on its successors. A proper suffix of length $j$ has
+count $j$ modulo $q$, with $1\le j<q$. For $q\ge2$ this recovers
+the suffix length. In every nonterminal node the unique child with
+nonzero residue identifies the continuation, since the other
+children are tags or complete vertices. At the terminal node at least
+one direct tag occurs and every direct tag identifies $i$. Thus the
+owner is determined for every vertex and every suffix.
+
+For $q=1$ direct tags still identify all vertices having one.
+A tagless vertex must have two distinct successors. Equality of two
+such unordered pairs would, by induction on height, identify the same
+two successor vertices. Two distinct vertices with these same neighbors
+would form a four-cycle. Every cycle in the two-subdivision of a simple
+graph has length at least nine.
+
+It follows that each vertex receives exactly its designated incoming
+arcs and list entries, two positions altogether. Each tag has at least
+$\tau$ incoming positions from distinct list nodes. Each suffix, list
+node and the marker has one incoming position, counting the output
+root. This proves the claim.
+\end{proof}
+
+The graph has $2+\ell_0+(q+1)N$ nodes, including atom and marker. The
+explicit tree has size $O(N^2)$ for fixed $f,p$. In fact each listed
+vertex unfolds along at most two arcs with branching at most two
+between vertex terms, exposing constantly many tags, each of linear
+size. The list has linearly many entries. The construction is therefore
+polynomial even when no graph compression is allowed on input.
+
+\subsection{Exact gap and approximation transfer}
+
+Full sharing costs
+\begin{equation}\label{eq:F}
+              F=1+B\bigl(\ell_0+1+(q+1)N\bigr)+2pN.
+\end{equation}
+The extra one in the parentheses pays for the marker. Every tag can be
+retained with strict benefit since $B(\tau-1)>p$. This holds even with
+the minimum possible use count, so Lemma~\ref{lem:delta} applies.
+
+\begin{lemma}\label{lem:gap}
+The minimum cost is $F-\Delta(\alpha(G)+m)$.
+\end{lemma}
+\begin{proof}
+Start with any normalized solution and restore the tags. Every vertex
+body through its private suffixes costs $a$ before any neighboring
+omissions. If both ends of an arc are omitted, the second has at least
+three written copies. Restoring it saves at least $2a-p=a-\Delta\ge0$.
+Continue until the remaining omissions form an independent set.
+Conversely any independent set of size $s$ saves exactly $\Delta s$,
+since no omitted vertex body contains another omitted vertex before
+a retained name. Apply Lemma~\ref{lem:sub}.
+\end{proof}
+
+Thus a requested independent set size $b_0$ corresponds to the budget
+$F-\Delta(b_0+m)$. Membership in NP follows from the subset certificate
+of Lemma~\ref{lem:normal}. Propagate required copies from roots toward
+children, transmitting one body at each retained name and all requested
+copies otherwise. Even in a graph with $E$ slots the number of paths
+is at most $R2^E$, since a starting root and edge subset determine a
+path in topological order. Bit lengths are polynomial. The same
+counting lets us normalize certificates without writing an exponential
+expansion.
+
+For optimization, multiply by a common denominator of all weights and
+the price. This defines a polynomially balanced NP optimization
+problem and preserves ratios. In the reduction the factor is fixed.
+In original units, from any certificate of cost $C$, the preceding
+restorations give an independent set of size $s$ in $H$ satisfying
+$F-\Delta s\le C$. Its projection to $G$ has loss at most
+\[
+           \alpha(G)-(s-m)\le (C-\opt)/\Delta.
+\]
+Also $N\le4n$, $\ell_0\le(\tau+2)N$ and $\alpha(G)\ge n/4$, by repeatedly
+selecting a vertex and deleting it and its neighbors. Hence
+$\opt\le F\le c\alpha(G)$ for a constant $c$ depending only on
+the fixed costs. These are the two L-reduction inequalities.
+
+For clarity on the change from maximization to minimization, a
+$(1+\varepsilon)$ approximation gives relative source loss at most
+$x=c\varepsilon/\Delta$. For $x\le1/2$ the resulting source ratio
+is at most $1+2x$. Otherwise the elementary degree-three guarantee
+gives ratio four, at most $1+6x$. Taking the better solution proves
+an AP-reduction in the convention of~\cite[\S2]{cubic}. The constants
+need not be uniform near $B$. Theorem~\ref{th:ratio} gives membership
+in APX for fixed $p$. This completes Theorem~\ref{th:main}.
+
+\subsection{A syntax with distinct operands}\label{sec:owl}
+
+The preceding proof uses repeated arguments. A separate version needs
+two unordered binary constructors $\cap,\cup$ and four atoms $a_0,a_1,a_2,a_3$,
+with distinct operands at every node. We give the details since this
+also realizes a concrete token convention. Use unit slot weights,
+$B=2$ and the same graph, prices, tag multiplicities and list entries.
+
+Form tags by starting at $a_0$ and adjoining $a_1$ by union $N$ times.
+The list uses unions ending at $a_3$ without a marker. At each vertex
+start a right chain of $q$ binary nodes with an intersection followed
+by $q-1$ unions. For at most $q$ successors, take their terms first,
+pad to $q$ entries with $a_2$ and add the vertex tag last. Otherwise
+$q=1$ and both entries are successor terms.
+
+Only list suffixes contain $a_3$. Their entries lack $a_3$ and their
+lengths differ. Tag nodes have a direct $a_1$ operand. Each internal
+helper union has one operand $a_2$ or an intersection and one union
+operand. Following this unique union recovers its length and final
+tag. At a vertex with a union argument that argument likewise
+identifies the owner. A vertex with two intersections as children
+falls under the four-cycle argument of Lemma~\ref{lem:recognize}.
+All operands in every pair differ. The same counts and proof now
+give the same gap identity with the marker cost removed from
+\eqref{eq:F}. This proves hardness for this distinct-operand syntax.
+
+In OWL 2 Functional-Style Syntax~\cite[\S\S5.8, 8.1, 9.1]{owl},
+write these operators as class intersection and union. Place the output
+in a fixed subclass axiom. Count one token per keyword and per prefixed
+identifier, ignoring punctuation. For a fresh name $A$ require both
+\key{Declaration(Class(}$A$\key{))} and
+\key{EquivalentClasses(}$A\ E$\key{)} for its body $E$.
+The wrappers add five tokens, giving $p=6$ including the root of $E$.
+Outer syntax and the declarations of the fixed atoms add a constant.
+Replacing a subtree by its name cannot create equal siblings, since
+equal written children would expand identically. This embedding
+requires exact expansion up to operand order. It excludes flattening,
+reassociation and minimization under logical equivalence.
+
+\section{Selection when candidates branch}\label{sec:above}
+
+When a candidate can supply several successors, each omitted copy
+travels down \emph{every} exit. We first give exact algorithms that
+limit the information needed across a cut. We then use
+Lemma~\ref{lem:path} to charge paths of bounded length.
+
+\subsection{Exact selection on a narrow graph}
+
+Let $P=\lceil p/h\rceil$, with $h$ the least positive arity.
+In a normalized optimum with the most names, $y_v w(v)<p$ for
+each omitted $v$. Otherwise restoring $v$ would save at least
+$y_v w(v)-p\ge0$. Hence $0\le y_v<P$. Zero encodes retention because
+$a_v\ge1$. Positive counts must obey~\eqref{eq:copy}.
+
+\begin{theorem}\label{th:width}
+Given a width-$t$ tree decomposition of the undirected candidate
+graph, exact selection takes polynomial work in the input and
+decomposition sizes times $P^{O(t+1)}$.
+\end{theorem}
+\begin{proof}
+Drop multiplicities only when forming the undirected graph.
+Use the usual tree decomposition method~\cite[\S3]{bk}. Each vertex
+occurs in a connected set of bags and the endpoints of every edge
+share a bag. Root the bag tree and assign each arc with its
+multiplicity to one bag containing its endpoints.
+
+A bag sends its parent a table on their intersection. For each
+boundary vertex $v$ store a proposed $y_v$ and the sum of $m_{uv}y_u$
+over incoming arcs assigned in the processed subtree. Ignore the sum
+for $y_v=0$, storing zero. For $y_v>0$ reject a partial sum exceeding
+$y_v-a_v$. Store the least cost paid for vertices already forgotten.
+
+Enumerate the proposed counts in a bag. Initialize the sums from
+its assigned arcs. Join children one at a time, requiring agreement
+of counts on common vertices, adding partial sums and costs and
+retaining the least cost per resulting record. When a vertex leaves
+the boundary, all its incident arcs have been processed by
+connectedness. For a positive count require equality with $a_v$
+plus the final sum and pay $w(v)y_v$. For zero pay $p$. Forget it
+and minimize over the forgotten data.
+
+The boundary counts give every contribution from a vertex still
+present. The partial sums give everything contributed to those
+vertices from processed arcs. Thus every compatible join is feasible
+up to the remaining equations, and every feasible global assignment
+induces compatible joins. At the root forget all vertices and add
+$H_0$. Trace back the minimizing records. A bag holds at most
+$P^{2(t+1)}$ records. Even testing all pairs at a join gives the
+claimed bound.
+\end{proof}
+This implementation depends on both parameters. A price supplied
+in binary can be large. The graph whose width matters here does
+not require a clique on all predecessors of a merging vertex.
+
+\subsection{Exact selection without a price table}\label{sec:forest}
+
+Expanding~\eqref{eq:copy} by the last vertex of each path gives
+\begin{equation}\label{eq:wholepaths}
+ C(S)=H_0+p|S|+
+ \sum_{\substack{Q:u\leadsto v\\ Q\cap S=\varnothing}}
+       a_u w(v)\prod_{ij\in Q}m_{ij}.
+\end{equation}
+Here $Q$ is a vertex sequence, the product is over its steps, and a
+singleton has empty product one. Reversing all arcs and exchanging
+the two endpoint factors preserves every set cost. We exploit a
+second property. Across a cut consisting of one edge the sum of
+crossing charges factors into two sums and the edge multiplicity.
+
+\begin{theorem}[Oriented forests]\label{th:forest}
+Suppose the undirected candidate graph is a forest after parallel
+arcs are collapsed. For binary rational inputs one can select an
+optimum in $O(V+E+k^2)$ arithmetic operations after interning,
+with the same space bound and polynomial bit complexity.
+\end{theorem}
+
+\begin{proof}
+Root each tree arbitrarily. At $v$ orient the calculation so the
+parent edge points out, reversing and exchanging factors if necessary.
+For any choice inside the subtree let $A$ be the variable cost wholly
+inside and $d$ the sum of starting demands of unhit inside paths ending
+at $v$. Include multiplicities here and below. Write $m$ for the
+multiplicity to the parent. If $x$ sums final weights over unhit
+continuations from the parent, the crossing charge is $mdx$. Every
+prefix can use every continuation, in exactly $m$ ways across the cut.
+Send the lower envelope $f_v(x)$ of $A+mdx$ for $x\ge0$.
+If the original cut points in, $d$ sums ending weights and $x$
+starting demands in the original orientation. Thus adjacent
+calculations agree on the message even if their orientations differ.
+At a root use the original orientation, $m=1$ and $x=0$.
+
+Let $b,c$ be the two local factors and let $I,J$ index the incoming
+and outgoing children. Form
+\[
+ F_v(t)=bt+\sum_{i\in I} f_i(t),\qquad
+ G_v(d)=cd+\sum_{i\in J} f_i(d).
+\]
+Each child slope already includes its edge multiplicity. If $\mathcal L$
+lists the affine pieces $A+dt$ of $F_v$ on intervals of positive
+length, the recurrence is
+\begin{equation}\label{eq:forest}
+ f_v(x)=\min\left\{p+\sum_{i\in I\cup J} f_i(0),\
+       \min_{(A,d)\in\mathcal L}\{A+G_v(d)+mdx\}\right\}.
+\end{equation}
+
+The first option keeps $v$ and blocks every crossing. To omit it,
+fix one pattern of names in each outgoing subtree. Write $B'$ for
+their total internal cost and $C'$ for $c$ plus their combined slope.
+The incoming side faces the common argument $C'+mx$. The best charge
+is therefore $B'+F_v(C'+mx)$. The exposed pieces suffice at every
+argument, including zero and ties, and each represents actual choices.
+Interchange the finite minima over pieces and outgoing patterns.
+For fixed $d$ the minimum of $B'+dC'$ is $G_v(d)$, proving
+\eqref{eq:forest}. Sum the root values and add $H_0$.
+
+If $M_v$ counts message pieces, the breakpoints of $F_v$ belong to
+the union of the incoming breakpoint sets. Hence
+\[
+       M_v-1\le 1+\sum_{i\in I}(M_i-1)
+          \le \text{number of vertices below or at }v .
+\]
+Merge just the sorted coordinates by successive two-way scans.
+Sweep the final union from zero, taking the piece to the right at
+ties. The incoming indices move forwards, and $d$ strictly decreases
+between intervals. Thus each outgoing table can be scanned backwards
+at the successive arguments $d$. Store the actual child indices for
+each proposed line. Slopes $md$ arrive in decreasing order, ending
+with the constant option. Maintain their lower envelope on a stack,
+popping a line if its intersection with the new one occurs at or
+before its start. An empty stack restarts at zero. Each line enters
+and leaves at most once. Trace the selected indices from the roots,
+using the first child pieces for a retained site.
+
+Even scanning every child on every interval costs
+$O(k(1+\deg v))$ work and space at $v$, including merging,
+pointer advances and recording choices. Sum the degrees in the
+simple forest. The initial scan counts all parallel arcs. After
+one integer scaling the coefficients count actual charges and
+boundary sums. There are at most $(2+k+E)^{k+1}$ paths including
+parallel choices. Store intersections as unreduced ratios of
+differences with positive denominators and compare by cross
+products. Breakpoints never enter a coefficient, so the operand
+lengths stay polynomial. The reference code uses rational
+reduction for convenience, with its additional bit cost.
+\end{proof}
+
+\paragraph{Why keep so many pieces?}
+Explicit messages can require quadratic storage. Take a doubling chain $x_0=z$, $x_i=f(x_{i-1},x_{i-1})$,
+output $x_{k+1}$, unit slots and $p=2^k$. Root at $x_1$.
+For $3k/4\le t<k$ consider the first $t$ sites from the outer end.
+A run of $j$ omissions costs $2^{j+2}-2j-4$ in extra slots. Keeping
+one site with $r$ omissions next to the cut gives charge
+\[
+      p+2^{t-r+1}+2^{r+1}(x+2)-2t-6-2x
+\]
+at outside argument $x$. For each $3\le r\le k/8$ set
+$x=2^{t-2r}-2$. The two positive exponential terms are equal
+and their product is independent of the position. This uniquely
+minimizes among one-site choices. Their sum is below $p$, excluding
+two or more names. Using no names costs
+$2^{2t-2r+1}-2^{t-2r+1}-2t>2p$ for large $k$, since
+$2t-2r\ge5k/4$. Thus $\Omega(k)$ distinct slopes win strictly
+at each of $\Omega(k)$ cuts.
+
+\paragraph{What a flow formulation gives.}
+Polynomial solvability on a forest also follows from classical
+directed tree multicut~\cite{clrorl,clr,gns,sch}. Split each vertex
+into a directed edge, attaching predecessors at its tail and
+successors at its head. Contract the linking edges. The result
+is an oriented forest whose edges represent the original vertices.
+For each path $Q$ of~\eqref{eq:wholepaths} require the sum of its
+nonnegative edge variables plus a private slack to be at least one.
+Pay $p$ per edge variable and its path charge per slack. The
+edge--path incidence matrix is a network matrix since each path
+is forward. Transposing and adjoining identity columns preserve
+total unimodularity, so an integral optimum exists.
+
+The dual packs amounts along the paths, bounded by the respective
+penalties, with capacity $p$ on each tree edge. Add one reverse
+arc of cost $-1$ per path, with capacity its penalty capped at $p$.
+Tree edges have cost zero. For fixed return flows the forward
+flows are uniquely the path loads, since the difference of two
+solutions is a circulation on a forest. Thus minimum-cost circulation
+suffices. With $O(k^2)$ arcs, Orlin's general bound~\cite{orlin} gives
+$O(k^4\log(1+k))$ strongly polynomial work. For integral data, let
+$U_0\ge2$ bound the scaled price. Demands are zero, capacities are
+at most $U_0$ and costs are zero or $-1$. With cost bound two,
+the flow step takes $k^{2+o(1)}\log U_0$ time with high probability
+by Chen et al.~\cite[Theorem 1.1]{ckl} and deterministically by
+van den Brand et al.~\cite[Theorem 1.1]{vdb}. Theorem~\ref{th:forest}
+avoids the return arcs. Its arithmetic bound is independent
+of price. Bit costs depend on operand lengths.
+
+\subsection{Eliminating cycles}\label{sec:cycles}
+
+The relaxation can fail already on a triangle. Let $w=f(z,z)$,
+$v=f(w,z)$ and $u=f(v,w)$, with outputs $v,u,f(u,z)$, unit binary
+slots and $p=3$. The three candidates have demand one and weight
+two. Half openings and half singleton slacks cost $7.5$ above
+$H_0$. Keeping two costs eight, all three cost nine, and omitting
+at least two costs at least nine.
+
+\begin{theorem}\label{th:core}
+For each connected component let its cycle rank be the number of
+distinct undirected edges minus the number of vertices plus one.
+Let $r$ be the largest such rank, or zero on empty input. The
+recursion below has depth $\delta\le r$, counting only cyclic
+components on a branch. It gives exact selection in
+$O(V+E+(k+1)^\delta k^2)$ arithmetic operations and
+$O(V+E+(\delta+1)k^2)$ space, with polynomial operand lengths.
+\end{theorem}
+\begin{proof}
+Work on each component separately. Solve a tree by
+Theorem~\ref{th:forest}. Otherwise peel vertices of degree below two
+repeatedly. The remaining $2$-core contains every cycle and every
+path joining cycles. Each peeled tree has a single attachment.
+Among sources and sinks of the induced core choose a vertex $v$
+of largest core degree, breaking ties by the current topological
+order. At a sink reverse the component, its order and its endpoint
+factors. Now $v$ is a source in the core, possibly with incoming
+trees.
+
+Guessing just that $v$ is omitted would leave its transmitted amount
+unknown. Take $v$ and all attached trees entering it, and compute
+their root message with $m=1$. All edges leaving this region point
+out of $v$. For a fixed remainder the message argument is the sum
+of continuation weights over those exits, with multiplicity. The
+continuations may meet again. They still represent different paths
+by their first exits.
+
+Branch on each exposed line $A+dx$. Pay $A$, remove the entire
+region and replace $a_u$ by $a_u+m_{vu}d$ at each successor $u$,
+including those in outgoing trees. The constant line pays for
+retention and sends zero. Each other intercept includes the charge
+$w(v)d$. These updates price exactly the crossing paths for any
+remaining choices, even when an updated site is retained. The
+recurrence allows all positive demands, including those making
+$a_uw(u)\ge p$. Solve the remaining components and take the cheapest
+branch, tracing the corresponding inside choices. Some exposed line
+suffices for every fixed remainder, proving exactness.
+
+If $v$ lies on a cycle, removing it lowers the rank. Otherwise all
+its core edges are bridges. At least two core pieces remain and
+each contains a cycle, since an acyclic piece would have a leaf
+away from its attachment or be an isolated vertex of original
+degree one. Thus every remaining component has smaller rank.
+For a subproblem of size $t$, partition the remainder once before
+branching. There are at most $t+1$ lines. Updating demands and
+combining the answers take $O(t)$ per line in addition to recursive
+calls. Including the tree calculation, local work is $O(t^2)$.
+The sum of squared sizes at depth $j$ is at most $k^2(k+1)^j$.
+Sum the geometric series and keep only one active branch per level.
+
+Finally each removed region has a one-way boundary. Every original
+path still meeting the live graph meets it in a contiguous segment.
+Updated endpoint factors sum original prefixes or suffixes through
+removed sites. Reversal exchanges their roles. Each product still
+contains one scaled weight, and the path-count bit bound applies
+at every depth.
+\end{proof}
+
+For $n\ge2$ triangles sharing a single source or sink, $\delta=1$
+even though $r=n$. If the common vertex is instead the middle of
+each directed two-step path, $\delta=n$ despite a feedback vertex
+set of size one. A directed chain of diamonds also loses just one
+diamond per level and has width two. Thus the bound is polynomial
+for fixed depth and leaves general width two with binary prices open.
+
+\subsection{Approximation for arbitrary width}
+
+\begin{theorem}\label{th:approx}
+There is a polynomial selection algorithm for binary rational prices
+and slot costs with approximation ratio at most
+\[
+             \min\left\{1+(\rho-1)\frac{P}{P+1},\,L\right\},
+\]
+where $\rho$ is the applicable bound from Theorem~\ref{th:ratio}
+and $L$ is the first excluded run length in~\eqref{eq:run}.
+In particular the ratio is $O(1+\sqrt{p/h})$.
+\end{theorem}
+\begin{proof}
+\emph{Coloring.}
+Process the candidates in topological order and choose each first
+available color. At most $d(v)\le P$ incoming neighbors forbid
+colors since $(d(v)-1)h<p$. Omitting a single color class saves
+exactly the sum of its standalone gains $p-a_vw(v)$, since the
+class contains no arcs. All these gains are positive. By
+\eqref{eq:copy} their total bounds $F-\opt$ from above. The best
+class therefore saves at least $(F-\opt)/(P+1)$, proving the
+first bound.
+
+\emph{Covering.}
+Use~\eqref{eq:wholepaths}, counting each parallel choice as a separate
+path. A path from $u$ to $v$ meeting no retained candidate then
+contributes $a_u w(v)$. We can truncate this exponential objective
+exactly.
+
+Use the number of vertices as path length. Give a path $A$ penalty
+\[
+ c_A=\begin{cases}
+ a_u w(v)& |A|< L,\\
+ p& |A|=L .
+ \end{cases}
+\]
+Ignore longer paths. Pay $H_0$, then $p$ per opened site (retained
+candidate) and $c_A$ for every path still unhit. By
+Lemma~\ref{lem:path} some optimum for the original problem has no
+unhit path of length $L$. Its truncated cost is identical. Conversely,
+while such a path remains, open a site on it. This costs $p$ and
+removes at least $p$ in penalties. Afterward no longer path can
+survive either, so the true and truncated costs agree. The two
+minima coincide.
+
+The mandatory part is related to deletion of vertices to bound
+path length. For deletion alone Paik, Reddy and
+Sahni~\cite[\S\S2--5]{paik} prove hardness on general acyclic
+graphs even with unit weights, with linear and quadratic algorithms
+on rooted trees and series-parallel graphs respectively. Svensson
+\cite[Theorem 1.1]{svensson} studies approximation hardness under
+the Unique Games Conjecture. Here every shorter unhit path
+also has a price and the first copies cost $H_0$. Hardness for the
+unweighted deletion problem alone need not transfer. We apply
+the frequency argument for primal-dual set cover~\cite[Ch.~15]{vaz}
+as follows.
+
+Start a clock at zero. Raise a dual value for every unhit path $A$
+at rate $c_A$. Whenever the values through a site sum to $p$, open
+that site and freeze all paths it hits. Open every simultaneous tie.
+Stop at time one or when all sites have opened. No length-$L$ path
+remains unhit. Its own value would then have reached $p$ through
+every site on it.
+
+Each dual value is at most its penalty. The total through any site
+is at most $p$. Consequently their sum plus $H_0$ lower bounds the
+minimum, by assigning each hit path to one of its chosen sites
+and each other path to its penalty. Our algorithm pays exactly the
+total through each opened site and the final dual value for each
+unhit path. A hit path pays at most $L$ times, even counting sites
+opened later. Thus cost is at most $H_0+L(\opt-H_0)$. Take the cheaper
+of this solution and coloring.
+
+\emph{Implicit implementation.}
+Write $E_U$ for the number of candidate arcs. Put
+$r=\min(k,L)$. Only path lengths
+up to $r$ are needed. On the subgraph of unopened sites use forward
+tables to count paths ending at each vertex by length, and also to
+sum their starting demands. Backward tables count paths starting
+there and sum their ending weights. Initialize with singletons.
+Each step adds the preceding length along incident arcs, with
+multiplicity.
+
+A prefix of length $i$ ending at a given site and a suffix of length
+$j$ starting there meet only at that site by acyclicity. For
+$i+j-1<L$ multiply the prefix demand sum by the suffix weight sum.
+For equality multiply their counts by $p$. The sum of these products
+is the rate of increase of the site's load. Cumulative sums over
+suffix lengths evaluate the shorter contributions in constant work
+per $i$. Advance to the smallest remaining slack divided by its
+rate or to time one, whichever comes first. Every surviving site
+has positive rate from its singleton.
+
+There are at most $k+1$ steps, each taking $O(r(k+E_U))$ arithmetic
+operations with $O(kr+k+E_U)$ storage. Stop the search for $L$ at
+$k+1$ if necessary. After clearing denominators, rates are integers
+of polynomial bit length since path counts are at most
+$(2+k+E_U)^{k+1}$. A common denominator for times and loads grows
+by at most one selected rate per event. This gives polynomial bit
+complexity even if writing the resulting tree explicitly would be
+expensive.
+\end{proof}
+
+The variable costs add across weak components of the candidate
+graph. In a nonempty component one may replace $h$ in the run test
+and color count by $\min_v w(v)$ there, keeping $H_0$ and the
+global full-sharing bound unchanged. Each local saving or covering
+guarantee then implies the original one after summation.
+
+Coloring improves the full-sharing guarantee whenever $\rho>1$.
+The covering bound helps at large prices. For integer prices, $L$
+first falls strictly below $\rho$ at 54 with $h=1$ and unbounded
+arity, and at 68 with $h=b=2$. These are first crossings, since $L$
+is a step function. To check them, for fixed $L=j$ use
+$h\lfloor j^2/4\rfloor<p\le h\lfloor(j+1)^2/4\rfloor$ and compare
+$j$ to the corresponding affine bound. Compared with the
+smaller coloring guarantee, the first strict improvements are at
+54 and 69 respectively. At $h=b=2$, $p=68$ the bound is
+$1+(66/6.5)(34/35)<11=L$.
+
+\section{How far can the simple policies miss?}\label{sec:greedy}
+
+Start from full sharing. Visit candidates once in topological order
+(outer first) or reverse order (inner first). Remove the current name
+exactly when doing so strictly reduces cost. A rejected deletion
+can never become profitable later, by Lemma~\ref{lem:delta}.
+Both passes are easy to implement. The following bounds show why it
+matters to compare them with more expensive methods.
+
+\begin{theorem}\label{th:greedy}
+As $p$ grows, the worst-case ratio of either traversal and even
+of the cheaper of the two is $\Theta(p/\log p)$. The upper bound
+allows arbitrary slot weights at least one. The lower bound uses
+only one binary constructor with unit slots, multiple atoms and
+multiple outputs.
+\end{theorem}
+\begin{proof}
+\emph{One process for the two orders.}
+Allow a site $v$ to generate demand $b_v\ge1$. Keeping it costs
+$p$ and stops all demand. Omitting it pays $c_v\ge1$ per unit and
+sends all units down every outgoing arc. For the outer pass take
+$b_v=a_v$ and $c_v=w(v)$. For the inner pass reverse all arcs and
+exchange these quantities. For any retained set the two costs agree.
+Each unhit path contributes the demand of its first vertex times
+the weight of its last, unchanged by reversal.
+In either orientation, all successors still have names at the time
+of a decision. The greedy cost at $v$ is therefore
+$\min(p,c_v z_v)$, where $z_v$ is the total greedy arrival including
+local demand. It sends $y_v=z_v$ if $c_v z_v<p$ and zero otherwise.
+The outgoing degree counting multiplicities is at most $2c_v$.
+In the original graph it is at most $w(v)$. In reverse it is at
+most $d(v)=a_v+1\le2a_v$. This gives a linear arithmetic pass
+on the candidate graph for each order. In the experiments we
+recompute the cost of each proposed deletion as a direct check.
+
+\emph{Upper bound.}
+Take $p>1$, $T=(\ln p)/4$ and $\beta=p/T>1$. Fix an optimal
+policy and let $x_v$ be its outgoing count per arc, zero at retained
+sites. An omitted site is cheap if $c_v x_v<T$. At every other
+omitted site the greedy charge is at most $\beta c_v x_v$
+and $y_v\le\beta x_v$. At a retained site the greedy charge is at most~$p$.
+
+Write $e_v=\max(0,y_v-\beta x_v)$. For a cheap site let $D_v$ be
+the sum of incoming $e_u$ over arcs, with multiplicity.
+Then $z_v\le\beta x_v+D_v$ by the arrival equation. Hence
+$e_v\le D_v$ and the greedy charge is at most
+$\beta c_v x_v+c_v D_v$. Excess can start only at a site retained
+by the optimum, and can travel only through cheap sites.
+
+Consider one such origin. It sends at most $2p$ excess units in
+total, by the degree bound and $c_v y_v\le p$. Along any path
+through cheap sites, the $i$th site after the origin has $x_v\ge i$
+and therefore $c_v<T/i$. Thus at distance $i\ge1$ the total extra
+charge from this origin is at most
+\[
+        2p\left(\prod_{j=1}^{i-1}\frac{2T}{j}\right)\frac{T}{i}
+            =p\frac{(2T)^i}{i!}.
+\]
+This counts every path separately, so merges do not invalidate
+the bound. Summing and including the origin's own charge gives
+at most $p\exp(2T)=p\sqrt p$ per retained site.
+The approximation factor including $H_0$ is at most
+$\max(\beta,\sqrt p)=O(p/\log p)$.
+
+\emph{Lower bound.}
+Take $m=2^d$ with $4m\le p<8m$ and $d\ge3$. In the orientation
+used by the traversal, consider a complete binary tree of height
+$d$ directed from its root to its $m$ leaves. Each site costs two
+per unit. Demand is $m$ at the root and one elsewhere. At depth
+$j$ the traversal receives $m+j$ units. Since $2(m+d)<p$, it
+omits every name. Its cost exceeds $2m(2m-1)$ including first copies.
+
+Keeping just the root instead costs
+\[
+              H_0+p+2\sum_{j=1}^{d} j\,2^j.
+\]
+This is optimal. With the root kept, restoring a name at depth
+$j\ge1$ saves at most $2j(2m/2^j-1)\le2m$ before paying $p$,
+even if all other descendants are omitted. With the root absent,
+restoring it costs at most $p-2m$. If any descendant was kept,
+removing that name next saves at least $p-2m$ by the same bound.
+If none was kept, restoring the root alone saves
+$2m(2m-1)-p>0$.
+
+To realize the tree for the outer pass, give each internal vertex
+its two children and each leaf two fresh atoms. Output every vertex.
+Add $m$ outputs pairing the tree root with a fresh atom each.
+The root has $m+1$ incoming positions and every other site two.
+Here $H_0=9m-3$.
+
+For the inner pass build a chain of $m$ binary nodes, each pairing
+the previous term with a fresh atom, starting at an atom. Its top
+is the tree root. Going away from it, make each of the two next
+vertices pair its predecessor with a fresh atom. Continue to depth
+$d$. Output every leaf and a separate pair of that leaf with a
+fresh atom. Only the tree vertices are candidates. All have two
+incoming positions. The root's private chain has total weight $2m$
+and other bodies have weight two. After reversing arcs, all charges
+per unit are one and demands are doubled. Dividing demands by two
+and doubling charges gives precisely the same process.
+Here $H_0=10m-4$.
+
+Use the same binary constructor throughout, with disjoint atoms
+for the two trees. In their union each traversal pays quadratically
+on one component, while the combined optimum is $O(m\log m)$.
+This proves the lower bound.
+\end{proof}
+
+\paragraph{Choosing an order separately in each component.}
+The disjoint example distinguishes whole-document passes. To
+connect the candidate graph, replace one leaf atom of the outer
+tree by a leaf term $t$ of the inner tree. This adds a single arc
+and raises $d(t)$ to three. The outer pass still omits every outer
+vertex. In the reversed process on the inner tree only the decision
+at $t$ can change, since it is last on its branch. Each pass thus
+still pays $\Omega(m^2)$. Keep the two roots and also $t$.
+The added occurrence of $t$ is a reference in a previously paid
+slot. Restoring $t$ in the inner tree costs at most $p$. Hence
+this connected example still has optimum $O(m\log m)$.
+
+\begin{theorem}\label{th:limits}
+The $O(1+\sqrt{p/h})$ order in Theorem~\ref{th:approx} is attained
+in the worst case along a sequence of prices. This remains true if
+we also take the cheapest of both traversals, direct writing, full
+sharing and one strict outer-first pruning pass from the covering
+solution. It holds for $h=1$ and for $h=2$.
+\end{theorem}
+\begin{proof}
+Let $s=2u^2$ for integers $u\ge2$, $p=hs$ and $N=16s$. Start at
+an atom $x_0=z$. For $1\le i<N$ form $x_i=f(x_{i-1})$ if $h=1$
+and $x_i=f(x_{i-1},z)$ if $h=2$. Output all $x_i$ for $i\ge1$
+and an additional binary term on $x_{N-1},z$. In the binary case
+use $f$ again. With unit slots $B=2<p$ and the candidates form
+a path of $N-1$ sites, each with demand one and weight $h$.
+
+Add a terminal free stop. A block of length $\ell$ consists of
+$\ell-1$ omissions followed by a retained name or the free stop.
+For $t$ blocks with lengths $\ell_i$ summing to $N$, the cost is
+\[
+ H_0-p+\sum_{i=1}^t\left(p+h\ell_i(\ell_i-1)/2\right),
+ \qquad H_0=(h+1)(N-1)+3.
+\]
+The charge per position in a block, divided by $h$, satisfies
+\[
+      s/\ell+(\ell-1)/2\ \ge\ 2u-1/2 .
+\]
+Equality holds at $\ell=2u$, which divides $N$. This gives the
+exact optimum $H_0-p+Nh(2u-1/2)$.
+
+Either traversal omits $s-1$ consecutive names and keeps the next,
+since the $j$th consecutive omission adds $hj$ in slots. Reversing
+the path leaves these increments unchanged. Coloring alternates,
+omitting the larger class. Blocks of lengths $s$ and two both give
+cost $H_0-p+Nh(s+1)/2$. Direct writing uses one block and full
+sharing uses blocks of length one. Both cost at least as much.
+
+For covering, each site with at least $L-1$ sites on either side
+belongs to exactly $i$ paths of length $i$ for $1\le i\le L$.
+All other sites have smaller initial rate. The interior sites open
+together at the first event, since each has rate at least $p$.
+This already costs order $Np$. Even after pruning, the interior
+except for its last site faces a retained successor at every decision.
+The first retained site occurs within the first $s$ interior sites
+and subsequent complete blocks have length $s$. The interior has
+$N-1-2(L-1)$ sites and $L=O(\sqrt s)$, leaving order $N$ positions
+in complete blocks. Thus even the cheapest policy costs order $Np$
+against an optimum of order $Nh\sqrt s$. The upper bound follows
+from including covering in the comparison.
+\end{proof}
+
+This lower bound is specific to the stated policies, including
+opening all simultaneous ties. The path itself admits exact
+selection by the tree recurrence since each candidate has only
+one exit to another candidate. The obstruction is the policy's
+choice of spacings. Starting the same pruning pass from coloring
+also gives no asymptotic improvement here. Number sites from one
+at the outer end. Coloring omits the odd sites. Each even site
+therefore faces two bodies, so a deletion at distance $j$ from
+the previous stop adds $2hj$ in slots. Starting with a fictitious
+stop at zero, the complete blocks have length $2\lceil s/4\rceil$,
+again of order $s$.
+
+\paragraph{The choice of the next deletion matters.}
+Consider repeatedly choosing the strict deletion with greatest
+saving. On each separate tree of Theorem~\ref{th:greedy}, as
+long as any nonroot name remains, deleting such a name saves at
+least $p-2m$ with the root present. The root saves at most that
+much, strictly less than a nonroot by the depth bound in the proof.
+Thus this rule finds the optimum on their disjoint union.
+
+On the paths of Theorem~\ref{th:limits}, deleting a name merges
+adjacent blocks of lengths $a,b$ at net cost $hab-p$. The rule
+merges a minimum product below $s$. Final neighboring lengths
+have sum at least $2\sqrt s$, so at most $1+N/\sqrt s$ blocks
+remain. A block first reaching $\sqrt s$ has length below
+$2\sqrt s$. Thereafter it can absorb at most one shorter block
+from each side. Indeed, if it absorbs a neighbor of length $b$,
+the next block on that side, if present, has length at least that
+of the large block before merging, by minimality of the product
+with $b$. That side is then closed. Hence all lengths stay below
+$4\sqrt s$, giving constant-factor cost on this family by the block
+formula. Neither example gives a general guarantee for this
+adaptive rule or for variants that resolve simultaneous openings
+one at a time.
+
+\subsection{Adaptive deletion on stars}\label{sec:stars}
+
+For an omitted set $O\subseteq U$, the saving
+$F-C(U\setminus O)$ is submodular. Indeed, by Lemma~\ref{lem:delta}
+the saving $p-(m-1)t$ from one more omission can only decrease as
+$O$ grows. Equivalently, $C$ is supermodular in the retained set.
+Savings can be negative, as the direct costs on the paths of Theorem~\ref{th:limits}
+illustrate. Even recovering a fixed fraction of optimal savings can
+leave a large cost ratio when $F/\opt$ is large.
+
+We now analyze the adaptive rule from full sharing. At each step
+drop a candidate of greatest positive current saving. A star here describes the candidate
+graph. The arrows distinguish a repeated body inside many others
+from a body with many distinct continuations.
+
+\begin{theorem}\label{th:star}
+At $p\le h$ there are no candidates. At $p>h$, on disjoint
+stars pointing into their centers adaptive deletion costs at most
+$2(p/h)^{1/3}$ times optimum. On stars pointing out from their
+centers the bound is $2p^{1/3}$. Parallel arcs are allowed. Both
+orders are attained already at $h=2$, for every choice among
+maximizers. The second bound cannot in general use $p/h$ in
+place of $p$.
+\end{theorem}
+\begin{proof}
+Compare variable charges in one inward star. An isolated site is
+immediate. Let $v$ be the center, with demand $c$ and weight
+$W=w(v)$. Each leaf $i$
+has $m_i$ arcs to the center and standalone charge $g_i=a_iw(i)<p$.
+We have $\sum_i m_i\le c+1\le2c$. Keeping the center makes it best
+to omit all leaves, at cost $p+\sum_i g_i$.
+
+If the center survives, every leaf is omitted. An improvement
+dropping the center must then keep at least one leaf by the final
+deletion test. Its cost is at least $p$ for the retained leaf alone.
+Each leaf costs at least $g_i$ whether kept or omitted, so the
+competing solution also pays at least $\sum_i g_i$. The greedy
+excess is therefore at most $p$. Conversely, if the rule
+drops the center when leaves $T$ have already gone, the added slots
+cost
+\[
+     Z=W\left(c+\sum_{i\in T}m_i a_i\right)<p.
+\]
+The remaining leaves take their independently optimal actions at
+cost $\min\{p,g_i+m_i a_i W\}$ each. If an optimum also drops the
+center, the only possible loss comes from $T$ and is at most $Z$.
+A strict loss requires the optimum to keep some such leaf. Again
+the ratio is at most two.
+
+Suppose instead the optimum keeps the center. Set
+$\beta=(p/h)^{1/3}>1$. At the center decision each remaining
+$g_i\ge Z\ge cW$ by the greedy choice. If $cW\ge p/(2\beta)$,
+each costs at most $p\le2\beta g_i$. Charge $Z$ against the center
+price $p$ and pay $g_i$ on $T$. Otherwise those with $m_i W\le\beta h$
+cost at most $(1+\beta)g_i$. The number $j$ of other remaining
+leaves satisfies
+\[
+           j\le\frac{2cW}{\beta h}
+             <\frac{p}{\beta^2 h}=\beta .
+\]
+Together with $Z$ they cost less than $(1+j)p\le2\beta p$.
+This proves the bound. For outward stars reverse and exchange
+the factors. The new center demand $w(v)$ bounds the sum of
+multiplicities by the exit slots. The new leaf weights $a_i$ are
+at least one, so the same argument uses one in place of $h$.
+All decisions preserve their charges under reversal. Sum over
+components and add $H_0$.
+
+\emph{Inward example.}
+Take $n\ge2$ and $p=hn^3$, with one unit-cost $h$-ary constructor
+for $h\ge2$. A chain pairs the previous term with $h-1$ copies
+of a fixed fresh padding atom at each step. From an atom build a
+chain of length $n$ ending at $x$. Give $x$ distinct parents $u_i$,
+$1\le i\le n$, each containing $x$ and $h-1$ copies of a new tag.
+Output each $u_i$ and $n^2$ distinct wrappers per parent, each
+containing that parent once and padded with its own fresh tag.
+All interiors are private by distinct tags and chain heights.
+The center adds $hn(n-1)$ slots if dropped, against $hn^2$ for
+each parent. It goes first. Each parent would now add
+$h(n+1)n^2>p$. Keeping only $x$ costs $H_0+2p$ whereas the rule
+pays at least $np$. Here $H_0=O(p)$.
+
+\emph{Outward examples.}
+For $n\ge3$ use $n$ binary chains of length $n^2$ on separate
+atoms with distinct padding. Combine their ends by a binary comb
+with $n-1$ internal sites and root $x$. Output every chain end
+and $n$ differently tagged binary wrappers on $x$. The comb
+interiors are distinguished by their sets of chain ends. At
+$p=2n^3$, dropping $x$ adds $2(n-1)^2$ slots, less than the
+$2n^2$ for any end. Now dropping an end adds exactly $p$ slots,
+so the strict rule keeps all $n$. Keeping only $x$ costs
+$H_0+2p$ with $H_0=O(p)$. Finally take $h=n$, chains of $n$
+applications each, a single application combining the ends and
+$n$ tagged $n$-ary wrappers. At $p=n^3$ the corresponding
+increments are $n(n-1)$ versus $n^2$, then $p$. The ratio
+again has order $n$ but $(p/h)^{1/3}=n^{2/3}$.
+Lower either outward price by one, leaving the terms unchanged.
+The center still goes first. Removing any end now costs one extra
+unit and keeping only $x$ saves one unit relative to its former
+cost. The loss still has order $n$ even if the rule accepts a
+zero saving.
+\end{proof}
+
+\section{Finite checks and policy comparisons}\label{sec:checks}
+
+The following checks exercise the proofs and the emitted documents.
+They use integer scaling, direct slot counts and expansion back to
+the given terms. All cases are deterministic. Counts describe the
+specified families, with no statistical extrapolation.
+Section~\ref{sec:compare} includes the forest and cycle checks.
+Appendix~\ref{app:checks} covers the price threshold, reductions
+and equality cases.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Exact checks of the path rule. The last column counts cases
+where forbidding simultaneous omission of consecutive unary prefixes
+in $D$ strictly raised the minimum. This detects immediate adjacency
+only, missing any interactions across private paths.}
+\label{tab:path}
+\begin{tabular}{lrrr}
+\toprule
+Output family & Name subsets & Price cases & Strict increases\\
+\midrule
+Unary prefixes & 16,384 & 896 & 241\\
+Ternary with unit slots & 16,000 & 1,000 & 36\\
+Ternary with unequal slots & 16,000 & 1,250 & 144\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:path} tests longer runs. Use the seventh unary prefix
+with any subset of the first six, or the fifth prefix and a ternary
+root containing any ordered triple of the first five prefixes. The
+unequal ternary slots cost $1,7/4,5/2$. Each family uses two unary
+weight schedules and several prices within its tractable range.
+The slot charge for a given name subset can be reused across prices.
+The short table, the slope method and the unrestricted table
+matched all 3,146 minima. All 421 strict increases occur above two.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Written cost at price two. Direct writing uses no names.
+Full sharing names $D$. Outer and inner process available candidates toward
+the atoms and toward the outputs, respectively.}
+\label{tab:cost}
+\begin{tabular}{lrrrrr}
+\toprule
+Family & Direct & Full & Outer & Inner & Exact\\
+\midrule
+Unit wrappers & 12,001 & 13,001 & 11,001 & 12,001 & 11,001\\
+Wrapper slot $1.99$ & 15,961 & 14,981 & 14,961 & 13,981 & 13,981\\
+\midrule
+Indexed mappings & 21,582 & 20,393 & 20,245 & 20,245 & 20,245\\
+Nested identities & 21,582 & 21,084 & 21,030 & 21,030 & 21,030\\
+Unindexed mappings & 13,244 & 12,783 & 12,723 & 12,723 & 12,723\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Order effects.}
+For each of 1,000 distinct terminals construct a shared unary term
+on that terminal and two different unary wrappers over it. Put
+two copies of each wrapper under one common root. Both greedy passes
+omit every available candidate and exclude its neighbors. With
+unit slots the outer pass omits both wrappers and saves two per
+block. The inner pass omits the middle term and saves one. At wrapper
+cost $2-\varepsilon$ the outer pass saves only $2\varepsilon$.
+For $0<\varepsilon<1/2$ the inner pass is now optimal.
+Table~\ref{tab:cost} shows the reversal. The ratio of incremental
+savings can thus be arbitrarily small even while final document
+sizes remain close.
+
+\paragraph{A public structural check.}
+Use the 5,914 rows with nonempty decomposition field in UnicodeData.txt
+17.0.0~\cite{unicode}. Recursively represent the listed mapping by
+its ordered children and a constructor for its tag, or a default
+constructor for a canonical mapping. Wrap each root with its source
+identity. A second version retains source identities at internal
+mappings too. Removing the outer wrappers from the first version and
+deduplicating gives 4,724 unindexed roots. None of these encodings
+has adjacent candidates at price two. Both traversal orders are then optimal, and all
+savings over full sharing are below one percent. These encodings of
+the same rows give no empirical basis for preferring one order.
+
+\subsection{Comparisons above the threshold}\label{sec:compare}
+
+Use four distinct constructors in child-first order, with one atom.
+At each node choose any nondecreasing tuple of prior indices, including
+repetitions. For each node with fewer than two uses add an output
+position and, if still needed, a separate binary output containing
+the atom and then the node. The three arity sequences are $(2,2,2,2)$,
+$(1,2,1,2)$ and $(2,1,2,2)$. In the last panel extend the first
+padding output by pairing it with the first term. For node $i$
+and slot $j$ charge $1+((i+j)\bmod 3)/4$, numbering the atom
+and first slot from zero. Use unit costs in the other panels.
+All three prices in Table~\ref{tab:hard} exceed the branching cost.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Counts of exact minima. Best 6 takes the cheapest of direct
+writing, full sharing (zero hits), the two strict traversals, coloring
+and covering. Adaptive deletion starts from full sharing and is
+reported separately.}\label{tab:hard}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Family & Price & Cases & Direct & Outer & Inner & Color & Cover & Best 6 & Adaptive\\
+\midrule
+Binary   & 3 & 180 & 1  & 173 & 172 & 176 & 32 & 180 & 173\\
+         & 4 & 180 & 10 & 173 & 172 & 176 & 76 & 180 & 173\\
+         & 6 & 180 & 39 & 156 & 121 & 92 & 68 & 180 & 178\\
+Mixed    & 3 & 90 & 9 & 67 & 72 & 56 & 33 & 89 & 89\\
+         & 4 & 90 & 24 & 80 & 57 & 40 & 42 & 90 & 88\\
+         & 6 & 90 & 53 & 82 & 57 & 21 & 58 & 86 & 89\\
+Weighted & 3 & 120 & 0 & 46 & 120 & 66 & 52 & 120 & 120\\
+         & 4 & 120 & 0 & 66 & 90 & 62 & 66 & 120 & 112\\
+         & 6 & 120 & 7 & 94 & 44 & 53 & 72 & 117 & 120\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We enumerate 37,568 name subsets over 390 graphs and reuse each
+slot total at three prices. The candidate graph has an arc in
+1,026 of the 1,170 cases. Explicit paths confirm every dual growth
+step. Exact elimination in two orders matches every optimum.
+The implementation fills each eliminated vertex's remaining
+neighborhood into a clique, using that vertex and its later
+neighbors as a bag. Its parent is the bag eliminating the first
+of those neighbors. Fill ensures the shared vertices occur there.
+An arc is charged at its first eliminated endpoint. The default
+minimum-degree heuristic gives width at most two here and three
+on the 48 one-constructor reductions, where it matches every
+predicted optimum. A separate private fork and reduction chains of
+length at least two exercise contraction inside candidate bodies.
+
+Use descending constructor index for outer-first and ascending
+for inner-first. Best 6 misses eight minima and its largest ratio
+is $145/137$. In 180 cases one of the six alone gives their lowest
+cost. Outer-first accounts for 75, inner-first 77, coloring 26 and
+covering two. One strict outer-first pass after covering preserves the
+guarantee. It improves 671 costs and attains 1,048 optima, raising
+the combined count from 1,162 to 1,163. A pass after coloring
+attains 1,064 optima without adding another joint success.
+The cheaper traversal reaches 1,126 optima with worst ratio
+$145/133$. Outer, inner, color and cover have worst ratios
+$11/9,5/4,5/4$ and $36/25$, respectively.
+
+Adaptive deletion breaks ties by greatest constructor index.
+It finds 1,142 optima with worst ratio $14/13$, including every
+miss by Best 6 among its successes. These seven policies together
+reach all 1,170 minima without either refinement.
+
+\paragraph{A strict miss outside the panel.}
+With one unordered binary symbol, unit slots and $p=15$, put
+\[
+ A=f(z,z),\quad B=f(A,f(A,A)),\quad C=f(B,f(f(z,A),B)).
+\]
+Output only $f(C,C)$. These three candidates have demands $(3,1,1)$,
+weights $(2,4,6)$ and $H_0=15$. Keeping only $B$ costs
+$15+15+6+4\cdot2=44$. This is the unique minimum over all 128
+sets of nonconstant subterms. Direct writing costs 59, full sharing
+60, outer-first 48, inner-first 46, coloring 49, covering 60 and
+adaptive deletion 46. Both outer-first refinements cost 48. Thus
+even the best of all nine costs 46. Adaptive deletion removes $B$
+first because it saves eleven, against nine for either alternative.
+It then removes $A$ and stops. There is no tie to resolve.
+
+\paragraph{Prices where the baselines separate.}
+On the paired trees in Table~\ref{tab:high} ($m=p/4$), covering and its
+dual bound attain the optimum. On unary prefixes ($N=16p$), both
+traversals beat covering. Pruning the covering solution at price
+128 lowers its cost to 134,906. Adaptive deletion is optimal on
+every row. Ties favor the most recently constructed term.
+
+For the displayed prefixes the optimal block length $2u$ is a power
+of two. At $u=3$ we have $p=18$ and $N=288$. The same tie rule
+pairs equal blocks from the outer end. Since $4^2<18<8^2$, it
+stops at 36 blocks of length eight, costing 2,215. The optimum
+uses 48 blocks of length six and costs 2,143.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Written costs on the families of Theorems~\ref{th:greedy}
+and~\ref{th:limits}. The outer and inner passes tie on each row.
+The exact cost comes from the respective proof.}\label{tab:high}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Family & Price & Either pass & Color & Cover & Adaptive & Exact\\
+\midrule
+Paired trees & 32 & 553 & 505 & 345 & 345 & 345\\
+             & 128 & 5,793 & 6,145 & 1,889 & 1,889 & 1,889\\
+             & 512 & 74,369 & 90,145 & 9,601 & 9,601 & 9,601\\
+             & 2,048 & 1,092,097 & 1,409,185 & 46,593 & 46,593 & 46,593\\
+\midrule
+Prefixes     & 8 & 825 & 825 & 1,247 & 697 & 697\\
+             & 32 & 9,441 & 9,441 & 17,087 & 4,833 & 4,833\\
+             & 128 & 136,065 & 136,065 & 263,663 & 35,713 & 35,713\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Large prices and high degree.}
+The following high-degree, doubling and Unicode diagnostics predate
+the adaptive comparison. They test the fixed traversals and the
+guaranteed algorithms.
+For even $p\ge 8$ let $b=p/2$. Make $b$ distinct unary terms on
+atoms, a $b$-ary term $r$ on those terms, and a unary wrapper
+around $r$. Output every unary term, $r$ and its wrapper. The
+candidate for $r$ has $b$ successors. Each bottom term has at most
+three uses, so at these prices each can be inlined profitably.
+Inlining $r$ then breaks even. Direct writing is optimal at
+$6b+3$ and full sharing costs $3b+3+p(b+1)$.
+
+Combine $p$ disjoint copies of this example with a depth-$p$ chain
+starting at an atom and applying $f(t,t)$ at every step, outputting
+its top term. Use disjoint symbols and run each method by component.
+The chain alone costs $2^{p+1}-1$ directly but only
+$1+2p+p(p-1)$ with full sharing. Thus the combined optimum grows
+quadratically, while the cost ratio of full sharing grows linearly.
+At $p=64$ full sharing costs 145,665, each traversal 14,411,
+coloring 14,657 and covering 16,401. Pruning after covering gives
+14,411. Exact elimination gives 13,921.
+
+On the doubling chain alone at depth 70 and price 128, the optimum
+is 2,533. Both traversals cost 3,693, coloring 4,563, covering
+8,249 and full sharing 8,973. A worst-case guarantee gives little
+guidance on which method wins an individual comparison.
+
+\paragraph{Tests of the exact algorithms.}
+Of the 1,170 cases in Table~\ref{tab:hard}, 1,017 have forest
+support, including all 28 misses by adaptive deletion. The forest
+algorithm agrees on these and the cycle recursion agrees on all
+1,170. We also test every orientation of all 125 labeled trees on
+five sites, with parallel counts from one to three and four prices
+per input. The two rooting orders agree with literal enumeration
+and independent path packings in all 8,000 cases. At 500 doublings
+and price $2^{300}$, a separate block recurrence checks the optimum
+without unfolding the output. All 1,024 forward edge sets on five
+ordered sites at three prices agree with enumeration.
+
+\paragraph{Changing the initial set.}
+In \texttt{FORESTS.md}, \emph{Coupling the losses without a disconnected
+graph} joins inward stars and a path in one tree. \emph{Stronger
+controls and a constructive repair} proves a constant ratio there
+for adaptive pruning from coloring or covering. In \emph{A one-layer
+control}, tagged parents on the arms flip their colors. Only the
+covering start retains a constant ratio. The final subsection,
+\emph{Why discarding frozen contributions also has limits}, shows
+that discarding contributions of paths already hit incurs a
+logarithmic loss on a bipartite family of growing arity.
+
+\paragraph{Returning to the public example.}
+At prices three, four and six the indexed mapping has zero, one
+and eight candidate arcs respectively. At six the inner pass is
+optimal at 20,969, while the outer pass costs 20,984, coloring
+20,991 and covering 20,973. The other
+two encodings have no arcs at any of these prices. This is a
+structural check on a public data source. Even the largest order
+effect here is only 15 units in a document of about 21,000.
+
+\section{Discussion}
+
+The first branching cost determines whether the extra copies
+follow a unique path. This explains why a change in a binding
+keyword can move the same syntax across a complexity boundary.
+The worst loss from naming every repeated undominated term has
+a different dependence on syntax. Even a unary chain can change
+which example attains the sharp bound as the price grows.
+
+For input prices above the threshold, we do not know the best
+dependence of the approximation factor on $p/h$. In particular,
+the fixed-price reduction does not rule out a constant independent
+of price. The matching bounds in Section~\ref{sec:greedy} concern
+specific algorithms. An improvement in the worst case over both
+traversals can coexist with large losses on paths. The general
+worst case for adaptive deletion also remains open here. On the
+exact side the path relaxation and the cycle recursion fail in
+different ways at width two. The former can be fractional, while
+the latter can require unbounded depth. Neither establishes
+hardness at that width.
+
+All results concern exact syntactic
+expansion. They measure neither byte length nor reading effort.
+
+\paragraph{Reproducibility and use of AI.}
+The offline checks use generated inputs and a licensed Unicode
+projection. \mbox{OpenAI} Codex developed the proofs,
+software, figures and text. Reviews prepared with Codex contributed
+the placement formulation, forest recurrence and several examples.
+Anthropic Claude suggested the middle vertex cutoff and prefix
+comparison. Google Gemini suggested monotone sweeps, the circulation
+comparison and tests of alternative initial sets. See
+\texttt{metadata/disclosure.md} for a full account.
+
+\appendix
+\section{Uniform selection by merging slope changes}\label{app:uniform}
+
+For input prices $p\le B$, the selection in Theorem~\ref{th:main}
+takes $O(V+E+k\log(1+k))$ arithmetic operations and linear space.
+Use the unrestricted functions in~\eqref{eq:place}.
+Langerman, Lodha and Shah~\cite[\S\S2.3--4]{lls} already merge and
+truncate piecewise linear functions of incoming flow on directed
+trees. Their first algorithm takes $O(N\log N)$ time for $N$ sites,
+and their second exploits the tree height. Shah and
+Farach-Colton~\cite[\S\S2--4]{sf} use related techniques for tree
+location with inside and outside states. We give a self-contained
+implementation for the directed recurrence, with two meldable heaps.
+
+Let $t_v$ be the distance from $v$ to its dummy. Represent a function
+by positive integral slope drops $\lambda_i$ with keys $z_i<t_v$,
+\[
+           g_v(x)=\sum_i\lambda_i\min\{x,t_v-z_i\}.
+\]
+For a predecessor $u$, $t_u=w(u)+t_v$. Its translated difference
+in~\eqref{eq:place} has exactly the same representation at $v$ after
+discarding keys $z_i\ge t_v$. Indeed, the translation removes the
+first $w(u)$ units from each length, leaving zero contribution if
+the length is exhausted. Meld the surviving records.
+
+For the uncapped sum start with linear slope $A=a_v$ and let
+$T=\sum_i\lambda_i l_i$ where $l_i=t_v-z_i$. While the records are
+nonempty and $T+A l_{\max}>p$, delete one longest record, increase
+$A$ by its slope drop and reduce $T$ by its $\lambda_i l_i$.
+At the longest endpoint the uncapped sum is exactly $T+A l_{\max}$.
+The first crossing of $p$ is therefore earlier. The deleted term
+is linear through that crossing, so the replacement preserves every
+value up to it. The uncapped expression is strictly increasing
+since $a_v\ge1$.
+
+When deletions end, the crossing $r_v=(p-T)/A$ is at or beyond
+every remaining endpoint, with $T=0$ for an empty pool. Insert a
+drop of $A$ at key $t_v-r_v$. The sum now stays at $p$ beyond $r_v$.
+This proves the representation inductively, including simultaneous
+breakpoints. Save $r_v$ and open at traceback if the actual next-stop
+distance is at least $r_v$.
+
+Maintain $\sum_i\lambda_i$ and $\sum_i\lambda_i z_i$ for constant
+time evaluation of $T$. Before sending records to the successor,
+discard keys at or above $t_v-w(v)$ and evaluate the remaining mass
+at that new origin. Subtract it from $p$ to obtain $g_v(w(v))$.
+For the two deletion directions use leftist heaps ordered by opposite
+keys with a shared live flag per record. Meld along the right spines,
+swapping children to keep a shortest null path on the right. A right
+spine of length $s$ requires at least $2^s-1$ nodes, so meld and
+root deletion take logarithmic time. Each vertex creates one record.
+Each heap removes that record at most once, possibly lazily.
+Each forest arc needs two melds and old pools can be consumed.
+
+Finally, scale all input prices by a common denominator.
+Each moment $\lambda_i z_i$ stays integral, since $A r_v=p-T$.
+The total live slope mass is at most $\sum_v a_v$, bounded by the
+number of slots plus roots. Distances sum input weights and
+$0<r_v\le p$. Keys and intermediate quantities have polynomial
+bit length. This proves the uniform bound. The reference
+implementation uses Python's \texttt{Fraction} for keys and
+thresholds, with the additional bit cost of reducing fractions.
+
+\section{Verification of exact costs and reductions}\label{app:checks}
+
+\paragraph{Checking choices.}
+The 75 terms of at most four nodes over two atoms, two unary symbols
+and one ordered and one unordered binary symbol give 2,850 singleton
+or two-element languages. We enumerated every set of nonconstant
+names on the same interned graph. At four prices from $1/2$ to two,
+with unit and unequal slot costs, all 22,800 costs agreed with
+Corollary~\ref{cor:linear}. None of these small languages has adjacent
+candidates.
+
+A separate oracle prices raw labels without using the interner.
+For two to six indexed unary nodes choose each child as an earlier
+node or an atom. Require at least one arc and indegrees at most two.
+A common outer root pads the indegrees to two. There are 716 labeled
+forests, including 444 with a merge. All 6,444 cases at three slot
+schedules and prices $3/2,2,3$ matched the
+unrestricted nearest-stop table.
+A separate three-way merge with optional private extensions on each
+arm matched all 64 combinations of lengths, weights and prices.
+A chain with all 1,024 unary prefixes as outputs at price three
+costs 4,093. Indeed, apart from output roots, a run counts positions beginning at an upper retained name and
+stopping before the next lower retained name, or at the atom.
+For length $l$ its charge is $3+l(l+1)/2\ge3l$. The run at the longest output can
+omit its binding price, and runs of length two attain the bound.
+
+\paragraph{Checking the reduction.}
+For the complete graph on four vertices, instantiate the single
+constructor at arities two, three and five. Vary the slot order and
+weights, including a heaviest vertex-chain continuation slot. At each
+branching cost $B$ use $B+1/4,2B,2B+1/4,3B+1/4$. All 48 instances
+have the predicted counts and costs. For each, check the empty and
+full omission sets, single vertices, endpoints of each arc and one
+equality witness, keeping all tags. The 1,776 fixed costs agree with
+the required inequalities. A separate triangle check tests every
+vertex omission pattern with tags retained at six prices in the
+distinct-operand syntax of Section~\ref{sec:owl}, for 3,072 costs. These finite checks supplement the general
+proof, which also covers arbitrary name choices.
+
+\paragraph{Raw-body checks of arity and run length.}
+We also priced literal bodies over indexed constructors before
+interning, enumerating even names for private vertices. Two panels
+cover 19,360 and 7,936 subsets. The second places several sources
+below a common private parent. In 952 of its 1,944 proper subsets
+of $D$ such a parent is duplicated. The estimates and chosen
+names of both fast methods and the unrestricted table
+attain the raw minima in all 17,036 eligible price cases.
+The charge inequalities hold on the tested subsets. The finite
+witnesses attain~\eqref{eq:ratio} in 180 comparisons over
+$1\le h\le b\le6$.
+
+For each $1\le j\le128$, use the prefix family from
+Lemma~\ref{lem:path} and prices at and one quarter to either side
+of its exact tie. Both methods recover the predicted behavior in
+all 384 comparisons. They also agree in cost with the unrestricted
+table on 432 merging cases. For 20,000 nonempty prefixes the price-three
+minimum is 79,997 by the same length-two calculation as before.
+At price $2^{80}$ the uniform method returns no names and cost
+200,030,000. These tests check costs. The running time bounds
+follow from the proofs.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{aho} A.~V. Aho, S.~C. Johnson and J.~D. Ullman.
+Code generation for expressions with common subexpressions.
+Extended abstract, \emph{POPL}, 1976, 19--31.
+\bibitem{cubic} P. Alimonti and V. Kann.
+\href{https://doi.org/10.1016/S0304-3975(98)00158-3}{Some APX-completeness
+results for cubic graphs}. \emph{Theoretical Computer Science}
+237 (2000), 123--134.
+\bibitem{bk} H.~L. Bodlaender and A.~M.~C.~A. Koster.
+\href{https://doi.org/10.1093/comjnl/bxm037}{Combinatorial optimization
+on graphs of bounded treewidth}. \emph{The Computer Journal} 51 (2008),
+255--269.
+\bibitem{gram} S. B\"ottcher, R. Hartel, T. Jacobs and S. Maneth.
+\href{https://doi.org/10.1109/ICDE.2016.7498310}{Incremental updates on
+compressed XML}. \emph{ICDE}, 2016, 1026--1037.
+\bibitem{xml} M. Bousquet-M\'elou, M. Lohrey, S. Maneth and E. Noeth.
+\href{https://doi.org/10.1007/s00224-014-9544-x}{XML compression via directed acyclic graphs}.
+\emph{Theory of Computing Systems} 57 (2015), 1322--1371.
+\bibitem{small} M. Charikar, E. Lehman, D. Liu, R. Panigrahy,
+M. Prabhakaran, A. Sahai and A. Shelat.
+\href{https://doi.org/10.1109/TIT.2005.850116}{The smallest grammar
+problem}. \emph{IEEE Transactions on Information Theory}
+51 (2005), 2554--2576.
+\bibitem{ckl} L. Chen, R. Kyng, Y.~P. Liu, R. Peng, M. Probst Gutenberg
+and S. Sachdeva. \href{https://arxiv.org/abs/2203.00671}{Maximum flow
+and minimum-cost flow in almost-linear time}. \emph{FOCS}, 2022,
+612--623. arXiv:2203.00671.
+\bibitem{cheney} J.~R. Cheney.
+\href{https://homepages.inf.ed.ac.uk/jcheney/publications/index.html}{First-order
+term compression: techniques and applications}. Master's thesis,
+Carnegie Mellon University, 1998.
+\bibitem{cks} I. Cidon, S. Kutten and R. Soffer.
+\href{https://doi.org/10.1016/S1389-1286(02)00251-7}{Optimal allocation
+of electronic content}. \emph{Computer Networks} 40 (2002), 205--218.
+\bibitem{clrorl} M.-C. Costa, L. L\'etocart and F. Roupin.
+\href{https://doi.org/10.1016/S0167-6377(02)00184-0}{A greedy algorithm
+for multicut and integral multiflow in rooted trees}.
+\emph{Operations Research Letters} 31 (2003), 21--27.
+\href{https://doi.org/10.1016/j.orl.2005.11.002}{Erratum}, 34 (2006), 477.
+\bibitem{clr} M.-C. Costa, L. L\'etocart and F. Roupin.
+\href{https://doi.org/10.1016/j.ejor.2003.10.037}{Minimal multicut
+and maximal integer multiflow: a survey}. \emph{European Journal of
+Operational Research} 162 (2005), 55--69.
+\bibitem{dgl} M. Di Summa, A. Grosso and M. Locatelli.
+\href{https://doi.org/10.1016/j.cor.2011.02.016}{Complexity of the
+critical node problem over trees}. \emph{Computers \& Operations Research}
+38 (2011), 1766--1774.
+\bibitem{dgl12} M. Di Summa, A. Grosso and M. Locatelli.
+\href{https://doi.org/10.1007/s10589-012-9458-y}{Branch and cut
+algorithms for detecting critical nodes in undirected graphs}.
+\emph{Computational Optimization and Applications} 53 (2012), 649--680.
+\bibitem{inline} A.~K. Goharshady, C.~K. Lam, A. Pavlogiannis and
+A.~K. Zaher. \href{https://doi.org/10.1145/3839499}{A new approach to
+optimal function inlining for code size minimization via e-graphs}.
+\emph{Proceedings of the ACM on Programming Languages}
+10 (OOPSLA2), article 367, 2026.
+\bibitem{gns} D. Golovin, V. Nagarajan and M. Singh.
+\href{https://doi.org/10.1145/1109557.1109625}{Approximating
+the $k$-multicut problem}. \emph{SODA}, 2006, 621--630.
+\bibitem{hlh} X. Hou, W. Liu and B. Hou.
+\href{https://doi.org/10.1016/j.tcs.2020.07.014}{An
+approximation algorithm for the $k$-prize-collecting multicut on a tree
+problem}. \emph{Theoretical Computer Science} 844 (2020), 26--33.
+\bibitem{mqobenefit} T. Kathuria and S. Sudarshan.
+\href{https://doi.org/10.1145/3034786.3034792}{Efficient and provable
+multi-query optimization}. \emph{PODS}, 2017, 53--67.
+\bibitem{kgps} C. Kindermann, A.-M. George, B. Parsia and U. Sattler.
+\href{https://doi.org/10.1609/aaai.v38i9.28928}{Minimal macro-based
+rewritings of formal languages: theory and applications in ontology
+engineering (and beyond)}. \emph{AAAI}, 2024, 10581--10588.
+\bibitem{ext} C. Kindermann, A.-M. George, B. Parsia and U. Sattler.
+Extended version of reference~\cite{kgps}.
+\href{https://arxiv.org/abs/2312.10857}{Minimal macro-based rewritings of formal languages}. arXiv:2312.10857, 2023.
+\bibitem{lls} S. Langerman, S. Lodha and R. Shah.
+\href{https://doi.org/10.1007/3-540-44676-1_36}{Algorithms for efficient filtering in content-based multicast}.
+\emph{ESA}, LNCS 2161, 2001, 428--439.
+\bibitem{li} B. Li, M.~J. Golin, G.~F. Italiano, X. Deng and K. Sohraby.
+On the optimal placement of web proxies in the Internet.
+\emph{IEEE INFOCOM}, 1999, 1282--1290.
+\bibitem{orlin} J.~B. Orlin.
+\href{https://doi.org/10.1287/opre.41.2.338}{A faster strongly polynomial
+minimum cost flow algorithm}. \emph{Operations Research} 41 (1993), 338--350.
+\bibitem{paik} D. Paik, S. Reddy and S. Sahni.
+\href{https://doi.org/10.1109/12.312117}{Deleting vertices to bound
+path length}. \emph{IEEE Transactions on Computers} 43 (1994), 1091--1096.
+\bibitem{pgi} N. Paudel, L. Georgiadis and G.~F. Italiano.
+\href{https://doi.org/10.1137/1.9781611974768.4}{Computing critical
+nodes in directed graphs}. \emph{ALENEX}, 2017, 43--57.
+\bibitem{mqo} P. Roy, S. Seshadri, S. Sudarshan and S. Bhobe.
+\href{https://doi.org/10.1145/342009.335419}{Efficient and extensible
+algorithms for multi query optimization}. \emph{SIGMOD}, 2000, 249--260.
+\bibitem{sch} A. Schrijver.
+\href{https://sites.math.washington.edu/~thomas/teaching/m514_web/SchrijverWBookmarks.pdf}{A
+course in combinatorial optimization}. Lecture notes, 22 January 2009, Chapter~8.
+\bibitem{sf} R. Shah and M. Farach-Colton.
+\href{https://www.researchwithrutgers.org/en/publications/undiscretized-dynamic-programming-faster-algorithms-for-facility-/}{Undiscretized dynamic
+programming: faster algorithms for facility location and related
+problems on trees}. \emph{SODA}, 2002, 108--115.
+\bibitem{storer} J.~A. Storer and T.~G. Szymanski.
+\href{https://doi.org/10.1145/322344.322346}{Data compression via
+textual substitution}. \emph{Journal of the ACM} 29 (1982), 928--951.
+\bibitem{svensson} O. Svensson.
+\href{https://doi.org/10.4086/toc.2013.v009a024}{Hardness of vertex
+deletion and project scheduling}. \emph{Theory of Computing} 9
+(2013), 759--781.
+\bibitem{asp} T. Theodoridis, T. Grosser and Z. Su.
+\href{https://doi.org/10.1145/3503222.3507744}{Understanding and
+exploiting optimal function inlining}. \emph{ASPLOS}, 2022, 977--989.
+\bibitem{unicode} Unicode Consortium.
+\href{https://www.unicode.org/reports/tr44/tr44-36.html}{Unicode
+Character Database}, Unicode Standard Annex 44, revision 36.
+Data file
+\href{https://www.unicode.org/Public/17.0.0/ucd/UnicodeData.txt}{\mbox{UnicodeData.txt}},
+version 17.0.0.
+\bibitem{vdb} J. van den Brand, L. Chen, R. Kyng, Y.~P. Liu,
+R. Peng, M. Probst Gutenberg, S. Sachdeva and A. Sidford.
+\href{https://arxiv.org/abs/2309.16629}{A deterministic almost-linear
+time algorithm for minimum-cost flow}. \emph{FOCS}, 2023, 503--514.
+arXiv:2309.16629.
+\bibitem{vaz} V.~V. Vazirani.
+\emph{Approximation Algorithms}. Springer, 2001.
+\bibitem{owl} W3C OWL Working Group.
+\href{https://www.w3.org/TR/owl2-syntax/}{OWL 2 Web Ontology Language
+Structural Specification and Functional-Style Syntax}.
+Second edition, W3C Recommendation, 2012.
+\end{thebibliography}
+\end{document}

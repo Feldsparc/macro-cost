@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Cite the fourth working-paper edition by title and the replication software by version."
+type: software
+title: "Replication materials for The price of a name in a finite term language"
+authors:
+  - name: "Feldsparc"
+version: "1.0.0"
+repository-code: "https://github.com/Feldsparc/macro-cost"
+license: MIT

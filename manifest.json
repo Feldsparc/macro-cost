@@ -1,0 +1,138 @@
+{
+  "archive": null,
+  "commands": [
+    [
+      "reproduce.py"
+    ]
+  ],
+  "directory": "replication",
+  "files": {
+    "CITATION.cff": {
+      "bytes": 334,
+      "sha256": "3bf6d6291008d1b729b4612afa23cfdde1dfbd6353105c4d74d44c2ff98fa216"
+    },
+    "LICENSE": {
+      "bytes": 1080,
+      "sha256": "329711735d7540af006894762fc322e04858a4215ed574062bf8b27cbb31f751"
+    },
+    "NOTICE.md": {
+      "bytes": 2028,
+      "sha256": "b2828ddd1578b68cd39a680c1d577e4524da6b40537db417a29c27b7abe125f9"
+    },
+    "README.md": {
+      "bytes": 3797,
+      "sha256": "5d157446854b3fbc1d266afacac0e2870e9213eaf2a6d06d0cdf80e97d2f02ab"
+    },
+    "RELEASE.md": {
+      "bytes": 636,
+      "sha256": "aa325bf8a9a5f08591b3509d6b6f004d1e6047ca71bd6cfa66f2191bda763b1c"
+    },
+    "checks.py": {
+      "bytes": 3265,
+      "sha256": "3a465e3670d88050839440d9b5be51bb5cba4278e226639224344a36a4535305"
+    },
+    "replication/MANIFEST.sha256": {
+      "bytes": 1113,
+      "sha256": "ab5b08ebb250601e2bafc80ddc9f2a9b400a3e2e84f35bb90c5abdb4065367a9"
+    },
+    "replication/README.md": {
+      "bytes": 14205,
+      "sha256": "2ec6ab6a6fbc01722d7ec7092e18f65482f58a3e0bbeb45c0422d8e7926a6ed9"
+    },
+    "replication/bounds.py": {
+      "bytes": 11406,
+      "sha256": "0742dc30006fa310bf5e4c50e60f713e908885158310cd74695e04d081d3f667"
+    },
+    "replication/branch_tests.py": {
+      "bytes": 21619,
+      "sha256": "915aefc1330920e9ba2f7010ea39e67d707aa296739fc5e6008c4da06603bbaf"
+    },
+    "replication/branching.py": {
+      "bytes": 9047,
+      "sha256": "c0d92687ca8d004923ebd85ed663a1364169e643d660a62dbb45a1a7dcabb363"
+    },
+    "replication/checks.py": {
+      "bytes": 12986,
+      "sha256": "5cc78ad1229bfbdef97f4c8dcd68a9af47990a0dcfcaddd2f187975cffa71e8c"
+    },
+    "replication/data/UNICODE-LICENSE.txt": {
+      "bytes": 1995,
+      "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+    },
+    "replication/data/fields.tsv": {
+      "bytes": 107386,
+      "sha256": "60a833eaebc6739f1eb1065ad85fa84a94927c40aa61ae6af1d428357eafa5a7"
+    },
+    "replication/extract.py": {
+      "bytes": 752,
+      "sha256": "4f406d1fae7240b2f9e4beb4bddeb196defe3d6fac9438adc6ca411456219e74"
+    },
+    "replication/forest_checks.py": {
+      "bytes": 17384,
+      "sha256": "f3e36415e236cd6aea00526afef4be3f54ab1f585d1ed13ca4dcf95cb05beca0"
+    },
+    "replication/higher.py": {
+      "bytes": 10897,
+      "sha256": "bd7ac26bd29f507d7e167875595a5c01cdcf12d0d0d9d34001c48bb4c7bf05f7"
+    },
+    "replication/metadata/citations.json": {
+      "bytes": 31053,
+      "sha256": "b053a2a6c87ee54647212cb5b074abdcce1bd38184039dd073820e224ce0d261"
+    },
+    "replication/metadata/claims.csv": {
+      "bytes": 17543,
+      "sha256": "b1e02278a3e932be1648c5595bbc5888d3bb546947e4f56073c5ac8783cd6732"
+    },
+    "replication/metadata/disclosure.md": {
+      "bytes": 6456,
+      "sha256": "e483a35a668c33bb24985168b7a7b0c698cad2fb91e6ff4d9f011153f7f58a9d"
+    },
+    "replication/oriented.py": {
+      "bytes": 8568,
+      "sha256": "dd64a47afdb6dbdce63eae87247f90f4bc0b85767b728492367c59559b1ad867"
+    },
+    "replication/paper/article.pdf": {
+      "bytes": 239005,
+      "sha256": "e352fbfc35f2a5376cd91c02dfd78ef04cfaaa48615550be9a521a0b0450799a"
+    },
+    "replication/paper/article.tex": {
+      "bytes": 107129,
+      "sha256": "e83d19f41740733b5038c813d63eef5547529f792d958438c5fd0f0f8bcf9fbb"
+    },
+    "replication/paper/supplement/ABOVE.md": {
+      "bytes": 1717,
+      "sha256": "b3646cbee2a04e80cf46e9be1e390da08ed89888e78a4bb8ff1cd8eaaef6dfa8"
+    },
+    "replication/paper/supplement/FORESTS.md": {
+      "bytes": 41811,
+      "sha256": "e98c786db79c2cda226815050fc24e1c6f670b61879a66efaa04cf27d28b8fab"
+    },
+    "replication/paper/supplement/PRIORITY.md": {
+      "bytes": 4982,
+      "sha256": "fdc122c953d96a4d04efeb452abff71a8bd058957b52329b9371739ecab3c269"
+    },
+    "replication/placement.py": {
+      "bytes": 6245,
+      "sha256": "a9e2c6072a270256f84d0f24477e3d0be79b906307cf86223f08a65a4466fb8a"
+    },
+    "replication/policy_checks.py": {
+      "bytes": 15829,
+      "sha256": "22e6a8b8a2d4833c78891ee49bee3f7bd3b0310bd622fb5d96d05fb98581f6a4"
+    },
+    "replication/replay.py": {
+      "bytes": 4727,
+      "sha256": "b754977693f3df8afb00b93c5902d8217fdbb80e6a30918ac5a89750548fc33f"
+    },
+    "replication/terms.py": {
+      "bytes": 7739,
+      "sha256": "19ab7e9a6c729fc9803a3295c54e10fffab9ad9ae0e6d8853f58ed283fd1532a"
+    },
+    "reproduce.py": {
+      "bytes": 3921,
+      "sha256": "13b2486e5048159c285d0e58e2476b084cf98c42e1c5a003f8259e5a4fde6f8e"
+    }
+  },
+  "paper": "macro-cost",
+  "title": "The price of a name in a finite term language",
+  "version": "v1.0.0"
+}
